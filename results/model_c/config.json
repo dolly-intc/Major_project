@@ -1,0 +1,66 @@
+{
+  "tau": 1.4833655842008078,
+  "log_tau": 0.3943135494315298,
+  "min_ref_rate": 500000000.0,
+  "min_windows": 10,
+  "min_runs": 2,
+  "span_tol": 0.05,
+  "ci_level": 90,
+  "n_boot": 1000,
+  "cell": [
+    "workload",
+    "thread_count",
+    "phase"
+  ],
+  "hidden": [
+    32,
+    16
+  ],
+  "dropout": 0.1,
+  "epochs": 200,
+  "patience": 15,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "chosen": "mlp_ctx_conc",
+  "selection_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "seeds": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "lowo_seeds": [
+    15,
+    16,
+    17
+  ],
+  "split": "GroupShuffleSplit by run_id (model_b_v2.split_runs)",
+  "test_frac": 0.15,
+  "val_frac": 0.15,
+  "quick": false,
+  "active_windows": 11257,
+  "total_windows": 23897,
+  "excluded_tid_reuse_windows": 537
+}

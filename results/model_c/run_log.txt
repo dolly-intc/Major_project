@@ -1,0 +1,165 @@
+Loading timeline data...
+Loaded 175 runs (49686 rows)
+Skipped 6 runs (failed or missing data)
+Workloads: ['7zip', 'compute', 'io', 'memory', 'mixed', 'sqlite', 'x264', 'zstd']
+Carry-forward: 25,059 of 49,686 bins had an unmeasured feature; 8,722 leading bins dropped
+Using 8 features: ['ipc', 'retiring', 'fe_bound', 'be_bound', 'bad_spec', 'mem_stall_frac', 'dram_stall_frac', 'branch_mispredict_rate']
+Created 23897 windows from 2242 thread-runs
+Skipped: 1100 too short, 234 non-consecutive
+Window shape: (23897, 32) (4 bins × 8 features)
+Energy break-even tau = 1.483 (from 13 fixed-length configs)
+Excluded (thread-id reuse): 537 windows; active: 11257
+Cells: 19 valid, 8 neutral
+Run-split evaluation...
+  seed 15: train 5432  val 1037  test 983 windows (474 decisive, 18 test runs)
+    constant           acc 0.700  bal 0.500  all 0.838  cell 0.400
+    phase_lookup       acc 0.597  bal 0.622  all 0.779  cell 0.600
+    dsts_score         acc 0.700  bal 0.500  all 0.838  cell 0.400
+    gbdt_raw_conc      acc 1.000  bal 1.000  all 0.978  cell 1.000
+    ridge_emb_conc     acc 0.821  bal 0.870  all 0.890  cell 1.000
+    mlp_emb            acc 0.945  bal 0.919  all 0.957  cell 0.900
+    mlp_emb_conc       acc 0.878  bal 0.911  all 0.914  cell 1.000
+    mlp_emb_core_conc  acc 0.928  bal 0.945  all 0.960  cell 1.000
+    mlp_raw_conc       acc 0.966  bal 0.974  all 0.968  cell 1.000
+    mlp_ctx_conc       acc 0.998  bal 0.998  all 0.992  cell 1.000
+    cell_oracle        acc 1.000  bal 1.000  all 0.925  cell 1.000
+  seed 16: train 4838  val 771  test 1224 windows (336 decisive, 18 test runs)
+    constant           acc 0.402  bal 0.500  all 0.836  cell 0.444
+    phase_lookup       acc 0.420  bal 0.438  all 0.718  cell 0.444
+    dsts_score         acc 0.402  bal 0.500  all 0.836  cell 0.444
+    gbdt_raw_conc      acc 0.994  bal 0.993  all 0.943  cell 1.000
+    ridge_emb_conc     acc 0.929  bal 0.911  all 0.859  cell 0.889
+    mlp_emb            acc 0.976  bal 0.970  all 0.743  cell 0.889
+    mlp_emb_conc       acc 0.985  bal 0.981  all 0.958  cell 1.000
+    mlp_emb_core_conc  acc 0.967  bal 0.959  all 0.825  cell 1.000
+    mlp_raw_conc       acc 0.988  bal 0.985  all 0.648  cell 1.000
+    mlp_ctx_conc       acc 0.988  bal 0.985  all 0.670  cell 1.000
+    cell_oracle        acc 0.801  bal 0.833  all 0.823  cell 0.889
+  seed 17: train 4904  val 902  test 1540 windows (464 decisive, 18 test runs)
+    constant           acc 0.375  bal 0.500  all 0.173  cell 0.429
+    phase_lookup       acc 0.450  bal 0.560  all 0.199  cell 0.571
+    dsts_score         acc 0.534  bal 0.625  all 0.227  cell 0.571
+    gbdt_raw_conc      acc 0.994  bal 0.995  all 0.931  cell 1.000
+    ridge_emb_conc     acc 0.905  bal 0.923  all 0.930  cell 1.000
+    mlp_emb            acc 0.970  bal 0.967  all 0.818  cell 1.000
+    mlp_emb_conc       acc 0.991  bal 0.993  all 0.991  cell 1.000
+    mlp_emb_core_conc  acc 0.989  bal 0.991  all 0.940  cell 1.000
+    mlp_raw_conc       acc 0.998  bal 0.998  all 0.985  cell 1.000
+    mlp_ctx_conc       acc 0.998  bal 0.998  all 0.966  cell 1.000
+    cell_oracle        acc 0.506  bal 0.605  all 0.809  cell 0.857
+  seed 18: train 5201  val 861  test 1262 windows (505 decisive, 18 test runs)
+    constant           acc 0.814  bal 0.500  all 0.926  cell 0.625
+    phase_lookup       acc 0.814  bal 0.500  all 0.926  cell 0.625
+    dsts_score         acc 0.814  bal 0.500  all 0.842  cell 0.625
+    gbdt_raw_conc      acc 0.919  bal 0.798  all 0.833  cell 0.750
+    ridge_emb_conc     acc 0.648  bal 0.546  all 0.834  cell 0.625
+    mlp_emb            acc 0.949  bal 0.862  all 0.917  cell 0.875
+    mlp_emb_conc       acc 0.830  bal 0.744  all 0.903  cell 0.750
+    mlp_emb_core_conc  acc 0.917  bal 0.850  all 0.911  cell 0.875
+    mlp_raw_conc       acc 0.915  bal 0.784  all 0.935  cell 0.750
+    mlp_ctx_conc       acc 0.836  bal 0.727  all 0.900  cell 0.750
+    cell_oracle        acc 0.917  bal 0.777  all 0.747  cell 0.750
+  seed 19: train 5270  val 897  test 1045 windows (500 decisive, 18 test runs)
+    constant           acc 0.182  bal 0.500  all 0.572  cell 0.333
+    phase_lookup       acc 0.182  bal 0.500  all 0.572  cell 0.333
+    dsts_score         acc 0.182  bal 0.500  all 0.572  cell 0.333
+    gbdt_raw_conc      acc 0.898  bal 0.938  all 0.818  cell 0.889
+    ridge_emb_conc     acc 0.994  bal 0.996  all 0.989  cell 1.000
+    mlp_emb            acc 0.760  bal 0.853  all 0.745  cell 0.778
+    mlp_emb_conc       acc 0.968  bal 0.976  all 0.906  cell 1.000
+    mlp_emb_core_conc  acc 0.994  bal 0.992  all 0.921  cell 1.000
+    mlp_raw_conc       acc 0.906  bal 0.943  all 0.915  cell 0.889
+    mlp_ctx_conc       acc 0.904  bal 0.937  all 0.900  cell 0.889
+    cell_oracle        acc 0.904  bal 0.941  all 0.822  cell 0.889
+  seed 20: train 5269  val 861  test 982 windows (574 decisive, 18 test runs)
+    constant           acc 0.444  bal 0.500  all 0.325  cell 0.625
+    phase_lookup       acc 0.362  bal 0.408  all 0.280  cell 0.500
+    dsts_score         acc 0.338  bal 0.380  all 0.262  cell 0.500
+    gbdt_raw_conc      acc 0.557  bal 0.573  all 0.411  cell 0.750
+    ridge_emb_conc     acc 0.296  bal 0.318  all 0.243  cell 0.500
+    mlp_emb            acc 0.324  bal 0.356  all 0.270  cell 0.500
+    mlp_emb_conc       acc 0.821  bal 0.832  all 0.560  cell 1.000
+    mlp_emb_core_conc  acc 0.500  bal 0.531  all 0.377  cell 0.625
+    mlp_raw_conc       acc 0.599  bal 0.636  all 0.435  cell 0.750
+    mlp_ctx_conc       acc 0.631  bal 0.661  all 0.441  cell 0.750
+    cell_oracle        acc 0.568  bal 0.611  all 0.419  cell 0.875
+  seed 21: train 5280  val 664  test 868 windows (379 decisive, 18 test runs)
+    constant           acc 0.591  bal 0.500  all 0.728  cell 0.500
+    phase_lookup       acc 0.530  bal 0.532  all 0.635  cell 0.600
+    dsts_score         acc 0.591  bal 0.500  all 0.728  cell 0.500
+    gbdt_raw_conc      acc 0.918  bal 0.912  all 0.921  cell 0.900
+    ridge_emb_conc     acc 0.607  bal 0.667  all 0.796  cell 0.700
+    mlp_emb            acc 0.639  bal 0.617  all 0.574  cell 0.800
+    mlp_emb_conc       acc 0.689  bal 0.736  all 0.811  cell 0.800
+    mlp_emb_core_conc  acc 0.937  bal 0.946  all 0.938  cell 1.000
+    mlp_raw_conc       acc 0.699  bal 0.744  all 0.806  cell 0.800
+    mlp_ctx_conc       acc 0.675  bal 0.715  all 0.783  cell 0.700
+    cell_oracle        acc 0.950  bal 0.939  all 0.927  cell 0.900
+  seed 22: train 4923  val 1175  test 1354 windows (419 decisive, 18 test runs)
+    constant           acc 0.516  bal 0.500  all 0.790  cell 0.444
+    phase_lookup       acc 0.606  bal 0.599  all 0.722  cell 0.444
+    dsts_score         acc 0.776  bal 0.770  all 0.839  cell 0.667
+    gbdt_raw_conc      acc 0.998  bal 0.998  all 0.944  cell 1.000
+    ridge_emb_conc     acc 0.945  bal 0.947  all 0.959  cell 1.000
+    mlp_emb            acc 0.866  bal 0.867  all 0.619  cell 0.778
+    mlp_emb_conc       acc 0.926  bal 0.928  all 0.902  cell 1.000
+    mlp_emb_core_conc  acc 0.962  bal 0.963  all 0.934  cell 1.000
+    mlp_raw_conc       acc 0.993  bal 0.993  all 0.965  cell 1.000
+    mlp_ctx_conc       acc 0.971  bal 0.972  all 0.928  cell 1.000
+    cell_oracle        acc 1.000  bal 1.000  all 0.866  cell 1.000
+  seed 23: train 5355  val 1040  test 1057 windows (417 decisive, 18 test runs)
+    constant           acc 0.671  bal 0.500  all 0.287  cell 0.600
+    phase_lookup       acc 0.314  bal 0.351  all 0.188  cell 0.500
+    dsts_score         acc 0.679  bal 0.565  all 0.305  cell 0.500
+    gbdt_raw_conc      acc 0.959  bal 0.968  all 0.554  cell 1.000
+    ridge_emb_conc     acc 0.585  bal 0.551  all 0.626  cell 0.800
+    mlp_emb            acc 0.664  bal 0.649  all 0.482  cell 0.800
+    mlp_emb_conc       acc 0.830  bal 0.760  all 0.489  cell 0.900
+    mlp_emb_core_conc  acc 0.856  bal 0.880  all 0.498  cell 1.000
+    mlp_raw_conc       acc 0.974  bal 0.973  all 0.558  cell 1.000
+    mlp_ctx_conc       acc 0.981  bal 0.984  all 0.532  cell 1.000
+    cell_oracle        acc 1.000  bal 1.000  all 0.509  cell 1.000
+  seed 24: train 4914  val 787  test 1344 windows (516 decisive, 18 test runs)
+    constant           acc 0.525  bal 0.500  all 0.818  cell 0.556
+    phase_lookup       acc 0.450  bal 0.433  all 0.703  cell 0.444
+    dsts_score         acc 0.525  bal 0.500  all 0.818  cell 0.556
+    gbdt_raw_conc      acc 0.967  bal 0.969  all 0.897  cell 1.000
+    ridge_emb_conc     acc 0.940  bal 0.943  all 0.856  cell 1.000
+    mlp_emb            acc 0.725  bal 0.715  all 0.746  cell 0.889
+    mlp_emb_conc       acc 0.946  bal 0.948  all 0.887  cell 1.000
+    mlp_emb_core_conc  acc 0.977  bal 0.978  all 0.937  cell 1.000
+    mlp_raw_conc       acc 0.983  bal 0.983  all 0.919  cell 1.000
+    mlp_ctx_conc       acc 0.967  bal 0.968  all 0.853  cell 1.000
+    cell_oracle        acc 1.000  bal 1.000  all 0.914  cell 1.000
+Leave-one-workload-out evaluation...
+  LOWO seed 15 constant           acc 0.352  all 0.157
+  LOWO seed 15 phase_lookup       acc 0.306  all 0.185
+  LOWO seed 15 dsts_score         acc 0.497  all 0.279
+  LOWO seed 15 gbdt_raw_conc      acc 0.333  all 0.630
+  LOWO seed 15 ridge_emb_conc     acc 0.555  all 0.686
+  LOWO seed 15 mlp_emb            acc 0.604  all 0.606
+  LOWO seed 15 mlp_emb_conc       acc 0.556  all 0.696
+  LOWO seed 15 mlp_emb_core_conc  acc 0.366  all 0.620
+  LOWO seed 15 mlp_raw_conc       acc 0.677  all 0.799
+  LOWO seed 15 mlp_ctx_conc       acc 0.474  all 0.653
+  LOWO seed 16 constant           acc 0.252  all 0.169
+  LOWO seed 16 phase_lookup       acc 0.477  all 0.704
+  LOWO seed 16 dsts_score         acc 0.614  all 0.381
+  LOWO seed 16 gbdt_raw_conc      acc 0.454  all 0.664
+  LOWO seed 16 ridge_emb_conc     acc 0.542  all 0.680
+  LOWO seed 16 mlp_emb            acc 0.519  all 0.548
+  LOWO seed 16 mlp_emb_conc       acc 0.390  all 0.633
+  LOWO seed 16 mlp_emb_core_conc  acc 0.447  all 0.668
+  LOWO seed 16 mlp_raw_conc       acc 0.662  all 0.781
+  LOWO seed 16 mlp_ctx_conc       acc 0.667  all 0.785
+  LOWO seed 17 constant           acc 0.528  all 0.343
+  LOWO seed 17 phase_lookup       acc 0.638  all 0.393
+  LOWO seed 17 dsts_score         acc 0.630  all 0.395
+  LOWO seed 17 gbdt_raw_conc      acc 0.381  all 0.631
+  LOWO seed 17 ridge_emb_conc     acc 0.556  all 0.692
+  LOWO seed 17 mlp_emb            acc 0.556  all 0.614
+  LOWO seed 17 mlp_emb_conc       acc 0.502  all 0.679
+  LOWO seed 17 mlp_emb_core_conc  acc 0.513  all 0.698
+  LOWO seed 17 mlp_raw_conc       acc 0.611  all 0.724
+  LOWO seed 17 mlp_ctx_conc       acc 0.588  all 0.739
+Done in 10.0 min. Results in C:\Users\dollycha\OneDrive - Intel Corporation\Desktop\research\results\model_c

@@ -1,0 +1,1025 @@
+{
+  "meta": {
+    "last_run": "2026-11-30T15:05:59",
+    "p_cores": [
+      0,
+      1,
+      10,
+      11,
+      12,
+      13,
+      22,
+      23
+    ],
+    "e_cores": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "admin": true,
+    "remote_session": true
+  },
+  "etw": {
+    "verdict": "PARTIAL",
+    "notes": [
+      "Only common counters exposed: ETW can feed ipc, branch mispredict rate and the busy count, but not the top-down or memory-stall features. Path 1 would need models retrained on fewer features (a re-scope decision)."
+    ],
+    "returncode": 0,
+    "raw": [
+      "Last Branch Record tracing supported with stacksize 32.",
+      "Maximum selectable profile sources: 11.",
+      "",
+      "Id  Name                             Interval  Min      Max",
+      "--------------------------------------------------------------",
+      "  0 Timer                               10000  1221    1000000",
+      "  2 TotalIssues                         65536  4096 2147483647",
+      "  6 BranchInstructions                  65536  4096 2147483647",
+      " 10 CacheMisses                         65536  4096 2147483647",
+      " 11 BranchMispredictions                65536  4096 2147483647",
+      " 19 TotalCycles                         65536  4096 2147483647",
+      " 25 UnhaltedCoreCycles                  65536  4096 2147483647",
+      " 26 InstructionRetired                  65536  4096 2147483647",
+      " 27 UnhaltedReferenceCycles             65536  4096 2147483647",
+      " 28 LLCReference                        65536  4096 2147483647",
+      " 29 LLCMisses                           65536  4096 2147483647",
+      " 30 BranchInstructionRetired            65536  4096 2147483647",
+      " 31 BranchMispredictsRetired            65536  4096 2147483647",
+      " 32 LbrInserts                          65536  4096 2147483647",
+      " 33 InstructionsRetiredFixed            65536  4096 2147483647",
+      " 34 UnhaltedCoreCyclesFixed             65536  4096 2147483647",
+      " 35 UnhaltedReferenceCyclesFixed        65536  4096 2147483647",
+      " 36 TimerFixed                          10000  1221    1000000"
+    ],
+    "sources": [
+      "Timer",
+      "TotalIssues",
+      "BranchInstructions",
+      "CacheMisses",
+      "BranchMispredictions",
+      "TotalCycles",
+      "UnhaltedCoreCycles",
+      "InstructionRetired",
+      "UnhaltedReferenceCycles",
+      "LLCReference",
+      "LLCMisses",
+      "BranchInstructionRetired",
+      "BranchMispredictsRetired",
+      "LbrInserts",
+      "InstructionsRetiredFixed",
+      "UnhaltedCoreCyclesFixed",
+      "UnhaltedReferenceCyclesFixed",
+      "TimerFixed"
+    ],
+    "common_event_matches": {
+      "INST_RETIRED.ANY": "InstructionRetired",
+      "CPU_CLK_UNHALTED.THREAD": "UnhaltedCoreCycles",
+      "CPU_CLK_UNHALTED.REF_TSC": "UnhaltedReferenceCycles",
+      "BR_INST_RETIRED.ALL_BRANCHES": "BranchInstructionRetired",
+      "BR_MISP_RETIRED.ALL_BRANCHES": "BranchMispredictsRetired"
+    },
+    "topdown_like_sources": [],
+    "stall_like_sources": [],
+    "trace_test": {
+      "sources": [
+        "InstructionRetired",
+        "UnhaltedCoreCycles",
+        "UnhaltedReferenceCycles",
+        "BranchInstructionRetired"
+      ],
+      "start_rc": 0,
+      "start_msg": [],
+      "stop_rc": 0,
+      "stop_msg": [
+        "Press Ctrl+C to cancel the stop operation.",
+        "The trace was successfully saved."
+      ],
+      "etl_mb": 28.3,
+      "note": "Start/stop only. Decoding per-thread counter values from the ETL (ETW consumer API) is Phase 2 work, and is only worth doing if the source list above covers the features."
+    }
+  },
+  "vtune": {
+    "verdict": "PASS",
+    "runs": [
+      {
+        "core_type": "p",
+        "chunk_sec": 2,
+        "job": "mixed:1",
+        "collect_rc": 0,
+        "report_rc": 0,
+        "collect_wall_sec": 17.02,
+        "report_wall_sec": 1.33,
+        "chunk_to_report_sec": 18.36,
+        "decision_latency_sec": 16.36,
+        "busy_during_chunk": {
+          "wall_sec": 18.36,
+          "p_busy_cpu_sec": 36.03,
+          "e_busy_cpu_sec": 17.58,
+          "p_share": 0.672
+        },
+        "overhead_note": "busy CPU-sec on the core type the job is NOT pinned to ~ VTune + background cost: 17.58",
+        "collect_msg": [
+          "vtune: Executing actions 42 % Saving the result                                ",
+          "vtune: Executing actions 50 % Saving the result                                ",
+          "vtune: Executing actions 50 % Generating a report                              ",
+          "vtune: Executing actions 50 % Setting data model parameters                    ",
+          "vtune: Executing actions 75 % Setting data model parameters                    ",
+          "vtune: Executing actions 75 % Generating a report                              ",
+          "vtune: Executing actions 100 % Generating a report                             ",
+          "vtune: Executing actions 100 % done                                            "
+        ],
+        "missing_events": [],
+        "zero_events": []
+      },
+      {
+        "core_type": "p",
+        "chunk_sec": 4,
+        "job": "mixed:1",
+        "collect_rc": 0,
+        "report_rc": 0,
+        "collect_wall_sec": 11.1,
+        "report_wall_sec": 1.31,
+        "chunk_to_report_sec": 12.41,
+        "decision_latency_sec": 8.41,
+        "busy_during_chunk": {
+          "wall_sec": 12.41,
+          "p_busy_cpu_sec": 21.12,
+          "e_busy_cpu_sec": 7.69,
+          "p_share": 0.733
+        },
+        "overhead_note": "busy CPU-sec on the core type the job is NOT pinned to ~ VTune + background cost: 7.69",
+        "collect_msg": [
+          "vtune: Executing actions 42 % Saving the result                                ",
+          "vtune: Executing actions 50 % Saving the result                                ",
+          "vtune: Executing actions 50 % Generating a report                              ",
+          "vtune: Executing actions 50 % Setting data model parameters                    ",
+          "vtune: Executing actions 75 % Setting data model parameters                    ",
+          "vtune: Executing actions 75 % Generating a report                              ",
+          "vtune: Executing actions 100 % Generating a report                             ",
+          "vtune: Executing actions 100 % done                                            "
+        ],
+        "missing_events": [],
+        "zero_events": []
+      },
+      {
+        "core_type": "e",
+        "chunk_sec": 2,
+        "job": "mixed:1",
+        "collect_rc": 0,
+        "report_rc": 0,
+        "collect_wall_sec": 8.46,
+        "report_wall_sec": 1.39,
+        "chunk_to_report_sec": 9.84,
+        "decision_latency_sec": 7.84,
+        "busy_during_chunk": {
+          "wall_sec": 9.84,
+          "p_busy_cpu_sec": 12.3,
+          "e_busy_cpu_sec": 11.25,
+          "p_share": 0.522
+        },
+        "overhead_note": "busy CPU-sec on the core type the job is NOT pinned to ~ VTune + background cost: 12.3",
+        "collect_msg": [
+          "vtune: Executing actions 49 % Saving the result                                ",
+          "vtune: Executing actions 50 % Saving the result                                ",
+          "vtune: Executing actions 50 % Generating a report                              ",
+          "vtune: Executing actions 50 % Setting data model parameters                    ",
+          "vtune: Executing actions 75 % Setting data model parameters                    ",
+          "vtune: Executing actions 75 % Generating a report                              ",
+          "vtune: Executing actions 100 % Generating a report                             ",
+          "vtune: Executing actions 100 % done                                            "
+        ],
+        "missing_events": [],
+        "zero_events": []
+      },
+      {
+        "core_type": "e",
+        "chunk_sec": 4,
+        "job": "mixed:1",
+        "collect_rc": 0,
+        "report_rc": 0,
+        "collect_wall_sec": 11.13,
+        "report_wall_sec": 1.35,
+        "chunk_to_report_sec": 12.48,
+        "decision_latency_sec": 8.48,
+        "busy_during_chunk": {
+          "wall_sec": 12.48,
+          "p_busy_cpu_sec": 13.11,
+          "e_busy_cpu_sec": 13.83,
+          "p_share": 0.487
+        },
+        "overhead_note": "busy CPU-sec on the core type the job is NOT pinned to ~ VTune + background cost: 13.11",
+        "collect_msg": [
+          "vtune: Executing actions 42 % Saving the result                                ",
+          "vtune: Executing actions 50 % Saving the result                                ",
+          "vtune: Executing actions 50 % Generating a report                              ",
+          "vtune: Executing actions 50 % Setting data model parameters                    ",
+          "vtune: Executing actions 75 % Setting data model parameters                    ",
+          "vtune: Executing actions 75 % Generating a report                              ",
+          "vtune: Executing actions 100 % Generating a report                             ",
+          "vtune: Executing actions 100 % done                                            "
+        ],
+        "missing_events": [],
+        "zero_events": []
+      }
+    ],
+    "notes": [
+      "PASS needs every run to report all needed events and a decision latency <= 10.0s. 'zero_events' on a rare-event counter (e.g. DRAM stalls) can be genuine."
+    ],
+    "best_latency_sec": 7.84
+  },
+  "headroom": {
+    "runs": [
+      {
+        "job": "7zip:1",
+        "mode": "default",
+        "socwatch_window_sec": 85,
+        "job_wall_sec": 20.13,
+        "placement": {
+          "wall_sec": 20.13,
+          "p_busy_cpu_sec": 21.3,
+          "e_busy_cpu_sec": 6.31,
+          "p_share": 0.771
+        },
+        "job_output_tail": [
+          "25:       6416   100   7337   7326  |      74081    99   6632   6594",
+          "----------------------------------  | ------------------------------",
+          "Avr:      8598   100   8927   8926  |      75672   100   6606   6596",
+          "Tot:             100   7766   7761"
+        ],
+        "avg_power_w": 12.87,
+        "window_energy_j": 1095.1
+      },
+      {
+        "job": "7zip:1",
+        "mode": "eco",
+        "socwatch_window_sec": 85,
+        "job_wall_sec": 25.47,
+        "placement": {
+          "wall_sec": 25.47,
+          "p_busy_cpu_sec": 9.52,
+          "e_busy_cpu_sec": 27.94,
+          "p_share": 0.254
+        },
+        "qos": {
+          "threads_set": 4,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [
+          "25:       4551   100   5204   5196  |      58195    99   5224   5180",
+          "----------------------------------  | ------------------------------",
+          "Avr:      7172    99   7463   7410  |      62021   100   5426   5405",
+          "Tot:              99   6445   6407"
+        ],
+        "avg_power_w": 11.16,
+        "window_energy_j": 949.3
+      },
+      {
+        "job": "7zip:1",
+        "mode": "high",
+        "socwatch_window_sec": 85,
+        "job_wall_sec": 20.18,
+        "placement": {
+          "wall_sec": 20.18,
+          "p_busy_cpu_sec": 22.66,
+          "e_busy_cpu_sec": 6.73,
+          "p_share": 0.771
+        },
+        "qos": {
+          "threads_set": 4,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [
+          "25:       6375   100   7270   7279  |      74292    98   6727   6613",
+          "----------------------------------  | ------------------------------",
+          "Avr:      8468    99   8896   8793  |      75931   100   6639   6619",
+          "Tot:              99   7768   7706"
+        ],
+        "avg_power_w": 13.24,
+        "window_energy_j": 1126.7
+      },
+      {
+        "job": "7zip:8",
+        "mode": "default",
+        "socwatch_window_sec": 85,
+        "job_wall_sec": 16.49,
+        "placement": {
+          "wall_sec": 16.49,
+          "p_busy_cpu_sec": 118.33,
+          "e_busy_cpu_sec": 10.88,
+          "p_share": 0.916
+        },
+        "job_output_tail": [
+          "25:      65074   710  10465  74300  |     543098   784   6160  48324",
+          "----------------------------------  | ------------------------------",
+          "Avr:     74911   737  10616  78291  |     572806   788   6328  49874",
+          "Tot:             763   8472  64083"
+        ],
+        "avg_power_w": 27.77,
+        "window_energy_j": 2362.6
+      },
+      {
+        "job": "7zip:8",
+        "mode": "eco",
+        "socwatch_window_sec": 85,
+        "job_wall_sec": 19.92,
+        "placement": {
+          "wall_sec": 19.92,
+          "p_busy_cpu_sec": 61.19,
+          "e_busy_cpu_sec": 91.0,
+          "p_share": 0.402
+        },
+        "qos": {
+          "threads_set": 92,
+          "threads_failed": 12,
+          "winerrors": [
+            87
+          ]
+        },
+        "job_output_tail": [
+          "25:      54516   685   9088  62245  |     459525   766   5338  40888",
+          "----------------------------------  | ------------------------------",
+          "Avr:     67726   732   9566  70410  |     461791   772   5213  40221",
+          "Tot:             752   7390  55316"
+        ],
+        "avg_power_w": 22.6,
+        "window_energy_j": 1922.8
+      },
+      {
+        "job": "7zip:8",
+        "mode": "high",
+        "socwatch_window_sec": 85,
+        "job_wall_sec": 16.56,
+        "placement": {
+          "wall_sec": 16.56,
+          "p_busy_cpu_sec": 119.23,
+          "e_busy_cpu_sec": 11.27,
+          "p_share": 0.914
+        },
+        "qos": {
+          "threads_set": 96,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [
+          "25:      65891   720  10442  75233  |     544662   791   6125  48463",
+          "----------------------------------  | ------------------------------",
+          "Avr:     76430   749  10659  79856  |     564415   788   6239  49153",
+          "Tot:             768   8449  64504"
+        ],
+        "avg_power_w": 26.47,
+        "window_energy_j": 2252.3
+      },
+      {
+        "job": "x264:1",
+        "mode": "default",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 21.33,
+        "placement": {
+          "wall_sec": 21.33,
+          "p_busy_cpu_sec": 19.81,
+          "e_busy_cpu_sec": 13.78,
+          "p_share": 0.59
+        },
+        "job_output_tail": [
+          "  \"blocked_fraction\": 1.0,",
+          "  \"starve_threshold\": 0.1,",
+          "  \"pipe_starved\": false",
+          "}"
+        ],
+        "avg_power_w": 20.51,
+        "window_energy_j": 945.1
+      },
+      {
+        "job": "x264:1",
+        "mode": "eco",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 21.45,
+        "placement": {
+          "wall_sec": 21.45,
+          "p_busy_cpu_sec": 7.86,
+          "e_busy_cpu_sec": 23.23,
+          "p_share": 0.253
+        },
+        "qos": {
+          "threads_set": 8,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [
+          "  \"blocked_fraction\": 1.0,",
+          "  \"starve_threshold\": 0.1,",
+          "  \"pipe_starved\": false",
+          "}"
+        ],
+        "avg_power_w": 16.37,
+        "window_energy_j": 754.4
+      },
+      {
+        "job": "x264:1",
+        "mode": "high",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 21.06,
+        "placement": {
+          "wall_sec": 21.06,
+          "p_busy_cpu_sec": 23.34,
+          "e_busy_cpu_sec": 6.28,
+          "p_share": 0.788
+        },
+        "qos": {
+          "threads_set": 8,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [
+          "  \"blocked_fraction\": 1.0,",
+          "  \"starve_threshold\": 0.1,",
+          "  \"pipe_starved\": false",
+          "}"
+        ],
+        "avg_power_w": 21.75,
+        "window_energy_j": 1002.3
+      },
+      {
+        "job": "zstd:1",
+        "mode": "default",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 32.05,
+        "placement": {
+          "wall_sec": 32.05,
+          "p_busy_cpu_sec": 34.23,
+          "e_busy_cpu_sec": 11.09,
+          "p_share": 0.755
+        },
+        "job_output_tail": [
+          " |-silesia.tar       : 211948544 ->  66524188 (x3.186),  458.4 MB/s, 2076.7 MB/s",
+          " /-silesia.tar       : 211948544 ->  66524188 (x3.186),  458.4 MB/s, 2076.7 MB/s",
+          " =-silesia.tar       : 211948544 ->  66524188 (x3.186),  458.4 MB/s, 2076.7 MB/s",
+          " 3#"
+        ],
+        "avg_power_w": 26.29,
+        "window_energy_j": 1211.6
+      },
+      {
+        "job": "zstd:1",
+        "mode": "eco",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 32.22,
+        "placement": {
+          "wall_sec": 32.22,
+          "p_busy_cpu_sec": 9.27,
+          "e_busy_cpu_sec": 36.5,
+          "p_share": 0.202
+        },
+        "qos": {
+          "threads_set": 2,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [
+          " /-silesia.tar       : 211948544 ->  66524188 (x3.186),  414.5 MB/s ",
+          " /-silesia.tar       : 211948544 ->  66524188 (x3.186),  414.5 MB/s, 1781.4 MB/s",
+          " =-silesia.tar       : 211948544 ->  66524188 (x3.186),  414.5 MB/s ",
+          " 3#"
+        ],
+        "avg_power_w": 19.6,
+        "window_energy_j": 903.4
+      },
+      {
+        "job": "zstd:1",
+        "mode": "high",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 31.43,
+        "placement": {
+          "wall_sec": 31.43,
+          "p_busy_cpu_sec": 34.48,
+          "e_busy_cpu_sec": 8.92,
+          "p_share": 0.794
+        },
+        "qos": {
+          "threads_set": 2,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [
+          " |-silesia.tar       : 211948544 ->  66524188 (x3.186),  476.5 MB/s, 2061.3 MB/s",
+          " /-silesia.tar       : 211948544 ->  66524188 (x3.186),  476.5 MB/s, 2061.3 MB/s",
+          " =-silesia.tar       : 211948544 ->  66524188 (x3.186),  476.5 MB/s, 2061.3 MB/s",
+          " 3#"
+        ],
+        "avg_power_w": 25.34,
+        "window_energy_j": 1168.0
+      },
+      {
+        "job": "zstd:8",
+        "mode": "default",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 32.15,
+        "placement": {
+          "wall_sec": 32.15,
+          "p_busy_cpu_sec": 111.58,
+          "e_busy_cpu_sec": 12.14,
+          "p_share": 0.902
+        },
+        "job_output_tail": [
+          " /-silesia.tar       : 211948544 ->  66556061 (x3.185), 2593.1 MB/s, 2062.6 MB/s",
+          " =-silesia.tar       : 211948544 ->  66556061 (x3.185), 2593.1 MB/s ",
+          " =-silesia.tar       : 211948544 ->  66556061 (x3.185), 2593.1 MB/s, 2062.6 MB/s",
+          " 3#"
+        ],
+        "avg_power_w": 54.58,
+        "window_energy_j": 2515.1
+      },
+      {
+        "job": "zstd:8",
+        "mode": "eco",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 32.04,
+        "placement": {
+          "wall_sec": 32.04,
+          "p_busy_cpu_sec": 53.89,
+          "e_busy_cpu_sec": 66.91,
+          "p_share": 0.446
+        },
+        "qos": {
+          "threads_set": 10,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [
+          " /-silesia.tar       : 211948544 ->  66556061 (x3.185), 2007.7 MB/s ",
+          " /-silesia.tar       : 211948544 ->  66556061 (x3.185), 2007.7 MB/s, 1795.2 MB/s",
+          " =-silesia.tar       : 211948544 ->  66556061 (x3.185), 2007.7 MB/s ",
+          " 3#"
+        ],
+        "avg_power_w": 38.35,
+        "window_energy_j": 1767.0
+      },
+      {
+        "job": "zstd:8",
+        "mode": "high",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 32.64,
+        "placement": {
+          "wall_sec": 32.64,
+          "p_busy_cpu_sec": 93.25,
+          "e_busy_cpu_sec": 38.7,
+          "p_share": 0.707
+        },
+        "qos": {
+          "threads_set": 10,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [
+          " /-silesia.tar       : 211948544 ->  66556061 (x3.185), 2572.4 MB/s, 2043.5 MB/s",
+          " =-silesia.tar       : 211948544 ->  66556061 (x3.185), 2572.4 MB/s ",
+          " =-silesia.tar       : 211948544 ->  66556061 (x3.185), 2572.4 MB/s, 2043.5 MB/s",
+          " 3#"
+        ],
+        "avg_power_w": 50.51,
+        "window_energy_j": 2327.0
+      },
+      {
+        "job": "sqlite:4",
+        "mode": "default",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 21.14,
+        "placement": {
+          "wall_sec": 21.14,
+          "p_busy_cpu_sec": 23.97,
+          "e_busy_cpu_sec": 5.86,
+          "p_share": 0.804
+        },
+        "job_output_tail": [
+          "  File \"C:\\Users\\Administrator\\Desktop\\proj_maj\\collect\\workloads_sqlite.py\", line 87, in _worker",
+          "    cur.execute(q, params)",
+          "sqlite3.OperationalError: database is locked",
+          "SQLite workload: 4 threads, 21.08s, 2,113 queries (100 q/s)"
+        ],
+        "avg_power_w": 20.33,
+        "window_energy_j": 936.8
+      },
+      {
+        "job": "sqlite:4",
+        "mode": "eco",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 21.17,
+        "placement": {
+          "wall_sec": 21.17,
+          "p_busy_cpu_sec": 9.06,
+          "e_busy_cpu_sec": 23.2,
+          "p_share": 0.281
+        },
+        "qos": {
+          "threads_set": 8,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [
+          "  File \"C:\\Users\\Administrator\\Desktop\\proj_maj\\collect\\workloads_sqlite.py\", line 87, in _worker",
+          "    cur.execute(q, params)",
+          "sqlite3.OperationalError: database is locked",
+          "SQLite workload: 4 threads, 21.11s, 1,416 queries (67 q/s)"
+        ],
+        "avg_power_w": 15.77,
+        "window_energy_j": 727.0
+      },
+      {
+        "job": "sqlite:4",
+        "mode": "high",
+        "socwatch_window_sec": 46,
+        "job_wall_sec": 21.62,
+        "placement": {
+          "wall_sec": 21.62,
+          "p_busy_cpu_sec": 25.28,
+          "e_busy_cpu_sec": 6.17,
+          "p_share": 0.804
+        },
+        "qos": {
+          "threads_set": 8,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [
+          "  File \"C:\\Users\\Administrator\\Desktop\\proj_maj\\collect\\workloads_sqlite.py\", line 87, in _worker",
+          "    cur.execute(q, params)",
+          "sqlite3.OperationalError: database is locked",
+          "SQLite workload: 4 threads, 21.56s, 2,101 queries (97 q/s)"
+        ],
+        "avg_power_w": 20.6,
+        "window_energy_j": 949.3
+      },
+      {
+        "job": "compute:1",
+        "mode": "default",
+        "socwatch_window_sec": 34,
+        "job_wall_sec": 20.05,
+        "placement": {
+          "wall_sec": 20.05,
+          "p_busy_cpu_sec": 21.11,
+          "e_busy_cpu_sec": 6.02,
+          "p_share": 0.778
+        },
+        "job_output_tail": [],
+        "avg_power_w": 21.83,
+        "window_energy_j": 743.8
+      },
+      {
+        "job": "compute:1",
+        "mode": "eco",
+        "socwatch_window_sec": 34,
+        "job_wall_sec": 20.06,
+        "placement": {
+          "wall_sec": 20.06,
+          "p_busy_cpu_sec": 7.0,
+          "e_busy_cpu_sec": 20.34,
+          "p_share": 0.256
+        },
+        "qos": {
+          "threads_set": 4,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [],
+        "avg_power_w": 16.29,
+        "window_energy_j": 555.1
+      },
+      {
+        "job": "compute:1",
+        "mode": "high",
+        "socwatch_window_sec": 34,
+        "job_wall_sec": 20.05,
+        "placement": {
+          "wall_sec": 20.06,
+          "p_busy_cpu_sec": 23.47,
+          "e_busy_cpu_sec": 3.86,
+          "p_share": 0.859
+        },
+        "qos": {
+          "threads_set": 4,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [],
+        "avg_power_w": 22.21,
+        "window_energy_j": 757.0
+      },
+      {
+        "job": "memory:1",
+        "mode": "default",
+        "socwatch_window_sec": 34,
+        "job_wall_sec": 21.39,
+        "placement": {
+          "wall_sec": 21.39,
+          "p_busy_cpu_sec": 22.81,
+          "e_busy_cpu_sec": 6.12,
+          "p_share": 0.788
+        },
+        "job_output_tail": [],
+        "avg_power_w": 18.61,
+        "window_energy_j": 634.5
+      },
+      {
+        "job": "memory:1",
+        "mode": "eco",
+        "socwatch_window_sec": 34,
+        "job_wall_sec": 21.96,
+        "placement": {
+          "wall_sec": 21.96,
+          "p_busy_cpu_sec": 12.08,
+          "e_busy_cpu_sec": 21.08,
+          "p_share": 0.364
+        },
+        "qos": {
+          "threads_set": 4,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [],
+        "avg_power_w": 13.03,
+        "window_energy_j": 444.0
+      },
+      {
+        "job": "memory:1",
+        "mode": "high",
+        "socwatch_window_sec": 34,
+        "job_wall_sec": 21.39,
+        "placement": {
+          "wall_sec": 21.39,
+          "p_busy_cpu_sec": 23.22,
+          "e_busy_cpu_sec": 8.3,
+          "p_share": 0.737
+        },
+        "qos": {
+          "threads_set": 4,
+          "threads_failed": 0,
+          "winerrors": []
+        },
+        "job_output_tail": [],
+        "avg_power_w": 19.32,
+        "window_energy_j": 658.8
+      }
+    ],
+    "summary": [
+      {
+        "job": "7zip:1",
+        "p_share_default": 0.771,
+        "p_share_eco": 0.254,
+        "p_share_high": 0.771,
+        "power_ratio_eco_vs_default": 0.867
+      },
+      {
+        "job": "7zip:8",
+        "p_share_default": 0.916,
+        "p_share_eco": 0.402,
+        "p_share_high": 0.914,
+        "power_ratio_eco_vs_default": 0.814
+      },
+      {
+        "job": "x264:1",
+        "p_share_default": 0.59,
+        "p_share_eco": 0.253,
+        "p_share_high": 0.788,
+        "power_ratio_eco_vs_default": 0.798
+      },
+      {
+        "job": "zstd:1",
+        "p_share_default": 0.755,
+        "p_share_eco": 0.202,
+        "p_share_high": 0.794,
+        "power_ratio_eco_vs_default": 0.746
+      },
+      {
+        "job": "zstd:8",
+        "p_share_default": 0.902,
+        "p_share_eco": 0.446,
+        "p_share_high": 0.707,
+        "power_ratio_eco_vs_default": 0.703
+      },
+      {
+        "job": "sqlite:4",
+        "p_share_default": 0.804,
+        "p_share_eco": 0.281,
+        "p_share_high": 0.804,
+        "power_ratio_eco_vs_default": 0.776
+      },
+      {
+        "job": "compute:1",
+        "p_share_default": 0.778,
+        "p_share_eco": 0.256,
+        "p_share_high": 0.859,
+        "power_ratio_eco_vs_default": 0.746
+      },
+      {
+        "job": "memory:1",
+        "p_share_default": 0.788,
+        "p_share_eco": 0.364,
+        "p_share_high": 0.737,
+        "power_ratio_eco_vs_default": 0.7
+      }
+    ],
+    "notes": [
+      "placement.p_share = share of busy CPU time on P-cores while the job ran (includes background noise; the machine should otherwise be idle).",
+      "7zip is fixed-work: compare job_wall_sec and window energy. The others are fixed-duration: compare avg_power_w and the throughput line in job_output_tail.",
+      "Headroom exists if, under 'default', E-preferring jobs (7zip, compute, x264:1, zstd:1) run mostly on P-cores AND 'eco' lowers power/energy."
+    ]
+  },
+  "noise": {
+    "connected": {
+      "tag": "connected",
+      "remote_session": true,
+      "reps": [
+        {
+          "rep": 0,
+          "job_wall_sec": 3.948,
+          "window_energy_j": 206.62
+        },
+        {
+          "rep": 1,
+          "job_wall_sec": 3.95,
+          "window_energy_j": 198.06
+        },
+        {
+          "rep": 2,
+          "job_wall_sec": 3.942,
+          "window_energy_j": 195.95
+        },
+        {
+          "rep": 3,
+          "job_wall_sec": 3.992,
+          "window_energy_j": 206.04
+        },
+        {
+          "rep": 4,
+          "job_wall_sec": 3.949,
+          "window_energy_j": 217.5
+        },
+        {
+          "rep": 5,
+          "job_wall_sec": 3.959,
+          "window_energy_j": 267.01
+        },
+        {
+          "rep": 6,
+          "job_wall_sec": 3.971,
+          "window_energy_j": 237.2
+        },
+        {
+          "rep": 7,
+          "job_wall_sec": 3.942,
+          "window_energy_j": 220.46
+        },
+        {
+          "rep": 8,
+          "job_wall_sec": 3.959,
+          "window_energy_j": 210.46
+        },
+        {
+          "rep": 9,
+          "job_wall_sec": 3.959,
+          "window_energy_j": 206.5
+        },
+        {
+          "rep": 10,
+          "job_wall_sec": 3.944,
+          "window_energy_j": 210.69
+        },
+        {
+          "rep": 11,
+          "job_wall_sec": 3.965,
+          "window_energy_j": 206.06
+        },
+        {
+          "rep": 12,
+          "job_wall_sec": 3.959,
+          "window_energy_j": 202.26
+        },
+        {
+          "rep": 13,
+          "job_wall_sec": 3.986,
+          "window_energy_j": 207.35
+        },
+        {
+          "rep": 14,
+          "job_wall_sec": 3.97,
+          "window_energy_j": 208.04
+        }
+      ],
+      "job": "zstd -T1 -6 silesia.tar x3 (fixed work)",
+      "calibration_sec": 3.94,
+      "socwatch_window_sec": 11,
+      "job_wall_sec_mean": 3.96,
+      "job_wall_sec_cv_pct": 0.38,
+      "window_energy_j_mean": 213.347,
+      "window_energy_j_cv_pct": 8.36,
+      "notes": [
+        "The smallest credible effect is ~2x the CV. Repeat with --tag disconnected and compare."
+      ]
+    },
+    "disconnected": {
+      "tag": "disconnected",
+      "remote_session": true,
+      "reps": [
+        {
+          "rep": 0,
+          "job_wall_sec": 3.936,
+          "window_energy_j": 195.77
+        },
+        {
+          "rep": 1,
+          "job_wall_sec": 3.936,
+          "window_energy_j": 194.35
+        },
+        {
+          "rep": 2,
+          "job_wall_sec": 3.943,
+          "window_energy_j": 186.98
+        },
+        {
+          "rep": 3,
+          "job_wall_sec": 3.932,
+          "window_energy_j": 199.46
+        },
+        {
+          "rep": 4,
+          "job_wall_sec": 3.953,
+          "window_energy_j": 189.91
+        },
+        {
+          "rep": 5,
+          "job_wall_sec": 3.934,
+          "window_energy_j": 186.98
+        },
+        {
+          "rep": 6,
+          "job_wall_sec": 3.964,
+          "window_energy_j": 197.06
+        },
+        {
+          "rep": 7,
+          "job_wall_sec": 3.944,
+          "window_energy_j": 196.34
+        },
+        {
+          "rep": 8,
+          "job_wall_sec": 3.966,
+          "window_energy_j": 190.35
+        },
+        {
+          "rep": 9,
+          "job_wall_sec": 3.978,
+          "window_energy_j": 188.73
+        },
+        {
+          "rep": 10,
+          "job_wall_sec": 3.984,
+          "window_energy_j": 206.91
+        },
+        {
+          "rep": 11,
+          "job_wall_sec": 3.975,
+          "window_energy_j": 206.77
+        },
+        {
+          "rep": 12,
+          "job_wall_sec": 3.951,
+          "window_energy_j": 192.82
+        },
+        {
+          "rep": 13,
+          "job_wall_sec": 3.956,
+          "window_energy_j": 193.3
+        },
+        {
+          "rep": 14,
+          "job_wall_sec": 3.958,
+          "window_energy_j": 194.15
+        }
+      ],
+      "job": "zstd -T1 -6 silesia.tar x3 (fixed work)",
+      "calibration_sec": 3.93,
+      "socwatch_window_sec": 11,
+      "job_wall_sec_mean": 3.954,
+      "job_wall_sec_cv_pct": 0.42,
+      "window_energy_j_mean": 194.659,
+      "window_energy_j_cv_pct": 3.16,
+      "notes": [
+        "The smallest credible effect is ~2x the CV. Repeat with --tag disconnected and compare."
+      ]
+    }
+  }
+}

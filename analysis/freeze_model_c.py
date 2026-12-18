@@ -60,6 +60,12 @@ def pure_python_forward(params: dict, x: list) -> float:
 
 
 def main():
+    current = OUT / "model.json"
+    if current.exists() and "members" in json.loads(current.read_text(encoding="utf-8")) and "--force" not in sys.argv:
+        raise SystemExit("models/core_preference/ holds the deployed 10-network refit (analysis/ensemble_model_c.py, "
+                         "2026-11-30). This script would replace it with the old single seed-42 model; pass --force "
+                         "if that is really wanted. The single model is archived in "
+                         "models/archive_single_seed42_2026-11-30/.")
     if not (mc.OUT_DIR / "summary.csv").exists():
         raise SystemExit("Run analysis/model_c.py first (needs results/model_c/summary.csv).")
     spec = dict(mc.EXPERIMENTS)[MODEL_NAME]

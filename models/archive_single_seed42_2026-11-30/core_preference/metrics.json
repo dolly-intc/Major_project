@@ -1,0 +1,59 @@
+{
+  "model": "mlp_ctx_conc",
+  "tau": 1.4833655842008078,
+  "split": "GroupShuffleSplit by run_id",
+  "train_seed": 42,
+  "this_artifact_test_metrics": {
+    "n": 864,
+    "n_decisive": 613,
+    "p_share_decisive": 0.4551386623164764,
+    "accuracy": 0.9510603588907015,
+    "balanced_acc": 0.946826776554418,
+    "accuracy_neutral": 0.32669322709163345,
+    "accuracy_all": 0.7696759259259259,
+    "mae_speedup": 0.09643235653914503,
+    "rmse_log": 0.09628139037289492,
+    "n_cells_decisive": 9,
+    "cell_accuracy": 0.8888888888888888,
+    "cell_spearman": 0.8109890109890111
+  },
+  "multi_seed_mean_std": {
+    "run_split": {
+      "accuracy_mean": 0.8948827680876545,
+      "balanced_acc_mean": 0.8945183158186769,
+      "accuracy_neutral_mean": 0.729658912688705,
+      "accuracy_all_mean": 0.7964050970942959,
+      "cell_accuracy_mean": 0.9088888888888887,
+      "cell_spearman_mean": 0.7730895111080869,
+      "mae_speedup_mean": 0.0726231939367733,
+      "rmse_log_mean": 0.0637216354214043,
+      "accuracy_std": 0.1303429540503776,
+      "balanced_acc_std": 0.1289653737925337,
+      "accuracy_neutral_std": 0.2870274017693934,
+      "accuracy_all_std": 0.1792821522619797,
+      "cell_accuracy_std": 0.1201388086062673,
+      "cell_spearman_std": 0.1923201971953836,
+      "mae_speedup_std": 0.025479882753328,
+      "rmse_log_std": 0.0209436993416677
+    },
+    "lowo": {
+      "accuracy_mean": 0.5764764764764765,
+      "balanced_acc_mean": 0.563603846386313,
+      "accuracy_neutral_mean": 0.8461911693352743,
+      "accuracy_all_mean": 0.7256664877437825,
+      "cell_accuracy_mean": 0.4848484848484848,
+      "cell_spearman_mean": -0.0748538011695906,
+      "mae_speedup_mean": 0.1206497172847543,
+      "rmse_log_mean": 0.1051941442781689,
+      "accuracy_std": 0.0790051732038386,
+      "balanced_acc_std": 0.0812763369285696,
+      "accuracy_neutral_std": 0.0350673386765022,
+      "accuracy_all_std": 0.0544766561756984,
+      "cell_accuracy_std": 0.1133835571749679,
+      "cell_spearman_std": 0.013309715411393,
+      "mae_speedup_std": 0.0143856876640081,
+      "rmse_log_std": 0.0073113266583496
+    }
+  },
+  "note": "Report the multi-seed numbers; the single-seed numbers describe this artifact only."
+}

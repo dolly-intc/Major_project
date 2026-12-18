@@ -73,7 +73,8 @@ def cmd_replay(args) -> int:
 
 
 def _load_roles(run_dir: Path) -> dict:
-    """Optional roles.json written next to a profile by roles.py while profiling:
+    """Optional roles.json next to a profile (pid -> image name, pid:tid -> role from winapi.RoleNamer; a capture
+    step is not built yet and is not needed for the evaluation, see applier.py):
     {"pids": {"<pid>": "zstd.exe"}, "threads": {"<pid>:<tid>": "zstd.exe+0x1a2b0"}}."""
     p = run_dir / "roles.json"
     if not p.exists():
@@ -119,6 +120,47 @@ def cmd_plan(args) -> int:
     return 0
 
 
+def cmd_apply(args, cmd) -> int:
+    """Profile-then-place at run time: apply a plan to running jobs (no hardware counters)."""
+    import subprocess
+    from actuate import NullActuator, QosActuator
+    from applier import Applier
+    from plan import load_plan
+    plan = load_plan(args.plan) if args.plan else None
+    if plan is None and not args.override:
+        print("apply needs --plan <plan.json> or --override eco|high|default")
+        return 1
+    act = NullActuator() if args.dry_run else QosActuator(args.mechanism)
+    ap_ = Applier(plan, act, min_dwell=args.min_dwell, period=args.period, override=args.override,
+                  log_path=args.out)
+    for spec in args.job or []:
+        pid, _, proc = spec.partition(":")
+        ap_.add_job(int(pid), proc)
+    for spec in args.watch or []:
+        image, _, proc = spec.partition("=")
+        ap_.add_watch(image, proc or image.lower().removesuffix(".exe"))
+    child = None
+    if cmd:
+        if not args.run:
+            print("a command after -- needs --run <plan process name>")
+            return 1
+        child = subprocess.Popen(cmd, cwd=args.cwd)
+        ap_.add_job(child.pid, args.run, source="launched")
+    if not ap_.jobs and not ap_.watches:
+        print("nothing to track: give --job PID:PROCESS, --watch IMAGE=PROCESS or --run PROCESS -- command")
+        return 1
+    mode = "dry run (no changes)" if args.dry_run else f"mechanism {args.mechanism}"
+    what = f"override {args.override}" if args.override else f"plan {args.plan}"
+    print(f"Applying {what}; {mode}; period {args.period} s, min dwell {args.min_dwell} s")
+    summary = ap_.run(duration=args.duration)
+    if child is not None:
+        summary["child_returncode"] = child.wait()
+    print(json.dumps(summary, indent=2))
+    if args.summary_out:
+        Path(args.summary_out).write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    return 0
+
+
 def cmd_live(args) -> int:
     print(f"'{args.mode}' needs the live counter collector, which is chosen in Phase 2 from the results of "
           "the week-1 test-machine probe (collect/probe_live.py): ETW performance counters, VTune in "
@@ -129,7 +171,7 @@ def cmd_live(args) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Stage 4 thread placement service")
-    ap.add_argument("mode", choices=["replay", "plan", "observe", "act"])
+    ap.add_argument("mode", choices=["replay", "plan", "apply", "observe", "act"])
     ap.add_argument("--models-dir", help="folder holding phase_discovery/, phase_lookahead_v2/, core_preference/")
     ap.add_argument("--margin", type=float, default=DEFAULT_MARGIN,
                     help="act only if |Model C output - log tau| >= this (default %(default)s)")
@@ -147,7 +189,28 @@ def main(argv=None) -> int:
                     help="plan: share of usable windows that must be decisive (default %(default)s)")
     ap.add_argument("--min-vote", type=float, default=DEFAULT_MIN_VOTE,
                     help="plan: share of decisive windows that must agree (default %(default)s)")
+    ap.add_argument("--plan", help="apply: placement plan from 'plan'")
+    ap.add_argument("--job", action="append", help="apply: track a running job, PID:PLAN_PROCESS (repeatable)")
+    ap.add_argument("--watch", action="append",
+                    help="apply: track every process with this image name, IMAGE=PLAN_PROCESS (repeatable)")
+    ap.add_argument("--run", help="apply: launch the command after -- and track it as this plan process")
+    ap.add_argument("--cwd", help="apply: working directory for the launched command")
+    ap.add_argument("--mechanism", choices=["ecoqos", "cpusets"], default="ecoqos",
+                    help="apply: EcoQoS (default, settled) or CPU sets (soft core preference)")
+    ap.add_argument("--override", choices=["eco", "high", "default"],
+                    help="apply: ignore the plan and give every thread this state (naive baseline: eco)")
+    ap.add_argument("--dry-run", action="store_true", help="apply: decide and log, change nothing")
+    ap.add_argument("--period", type=float, default=0.5, help="apply: seconds between ticks (default 0.5)")
+    ap.add_argument("--duration", type=float, help="apply: stop after this many seconds")
+    ap.add_argument("--summary-out", help="apply: write the run summary JSON here")
+    argv = sys.argv[1:] if argv is None else list(argv)
+    cmd = []
+    if "--" in argv:
+        i = argv.index("--")
+        argv, cmd = argv[:i], argv[i + 1:]
     args = ap.parse_args(argv)
+    if args.mode == "apply":
+        return cmd_apply(args, cmd)
     if args.mode == "plan":
         if not args.out:
             ap.error("plan needs --out <plan.json>")

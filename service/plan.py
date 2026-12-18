@@ -15,7 +15,7 @@ A/B/C -> policy gates) in pipeline.Pipeline. Windows are grouped by
     process   the executable the thread belongs to (Stage 1 recordings have no image names, so
               replayed profiles use the workload name);
     role      a stable name for a kind of thread, e.g. "zstd.exe+0x1a2b0" (module + offset of the
-              thread's start address, recorded by roles.py while profiling). Thread ids change
+              thread's start address, winapi.RoleNamer; would be recorded while profiling). Thread ids change
               between runs, roles do not. Without role information every thread is role "*".
 
 and each group gets ONE action:

@@ -1,31 +1,39 @@
 """
-Actuator hook: turns a policy action into an operating-system call. Stdlib only.
+Actuators: turn a placement state into an operating-system call. Stdlib only.
 
-PHASE 1 STATUS: only the no-op actuator exists. The real one is written in Phase 2, after the
-week-1 test-machine probe (collect/probe_live.py, test 0.4) has shown which mechanism actually
-moves threads and lowers energy on the test machine.
+States (what the policy / plan asks for):
+  "eco"      efficiency work: should run on E-cores;
+  "high"     worth a P-core: explicitly not throttled;
+  "default"  leave the thread to Windows (also what every changed thread is reset to on exit).
 
-What the real actuator will do (plan, PROJECT_CONTEXT.md §5 settled decisions):
-  "eco"  -> SetThreadInformation(thread, ThreadPowerThrottling, {ControlMask=EXECUTION_SPEED,
-            StateMask=EXECUTION_SPEED}): Windows "EcoQoS", which Thread Director honours by
-            preferring E-cores and lower clocks for that thread.
-  "high" -> the same call with StateMask=0: explicitly "not throttled" (high QoS).
-  optional stronger mode: SetThreadSelectedCpuSets (a soft preference for a set of cores).
-  On exit: undo every change it made (reset_all), so no thread is left throttled.
-  NEVER SetThreadAffinityMask: a hard mask overrides Thread Director and disables the kernel's
-  load balancing for that thread (README.md in this folder).
+Mechanisms (QosActuator(mechanism=...)):
+  "ecoqos"   SetThreadInformation + ThreadPowerThrottling (Windows "EcoQoS"), the settled
+             mechanism (PROJECT_CONTEXT.md §5). The week-1 probe (collect/probe_live.py, test 0.4)
+             confirmed that it moves threads to E-cores and lowers package power by 13-30%.
+             Side effect: EcoQoS also lowers the clock speed, so a demoted job slows more than
+             the pure P-vs-E difference.
+  "cpusets"  SetThreadSelectedCpuSets: eco -> the E-core CPU sets, high/default -> no
+             selection (high also clears throttling). A soft preference that steers the thread
+             without the EcoQoS clock cap; the evaluation compares the two.
+NEVER SetThreadAffinityMask: a hard mask overrides Thread Director and disables the kernel's load
+balancing for that thread (README.md in this folder).
+
+Every thread an actuator changed is remembered and reset to "default" by reset_all(), so no
+thread stays throttled after the service stops.
 """
+
+import winapi
 
 
 class NullActuator:
-    """Applies nothing; used by `replay` and `observe`. Reports success so the policy's
-    per-thread state (applied action, time of last move) evolves as if it had acted."""
+    """Applies nothing (replay, observe, dry runs). Reports success so the caller's per-thread
+    state evolves as if it had acted."""
 
     def __init__(self):
         self.calls = []
 
-    def apply(self, thread_key: tuple, action: str) -> bool:
-        self.calls.append((thread_key, action))
+    def apply(self, thread, action: str) -> bool:
+        self.calls.append((getattr(thread, "key", thread), action))
         return True
 
     def reset_all(self):
@@ -33,9 +41,52 @@ class NullActuator:
 
 
 class QosActuator:
-    """Placeholder for the Windows QoS actuator (Phase 2)."""
+    """Windows actuator for the runtime applier. apply() takes a winapi.Thread (open handle)."""
 
-    def __init__(self, *args, **kwargs):
-        raise NotImplementedError(
-            "The QoS actuator is written in Phase 2, after collect/probe_live.py (test 0.4) "
-            "confirms on the test machine that EcoQoS moves threads to E-cores and lowers energy.")
+    def __init__(self, mechanism: str = "ecoqos", topology: dict = None):
+        if mechanism not in ("ecoqos", "cpusets"):
+            raise ValueError(mechanism)
+        self.mechanism = mechanism
+        self.changed = {}           # tid -> Thread, threads whose state is not "default"
+        self.errors = {}            # Windows error code -> count
+        self.e_set_ids = []
+        if mechanism == "cpusets":
+            if topology is None:
+                from topology import get_topology
+                topology = get_topology()
+            ids = winapi.cpu_set_ids()
+            self.e_set_ids = [ids[c] for c in topology["e_cores"] if c in ids]
+            if not self.e_set_ids:
+                raise RuntimeError("no CPU set ids found for the E-cores")
+
+    def apply(self, thread, action: str) -> bool:
+        h = thread.handle
+        if self.mechanism == "ecoqos":
+            err = winapi.set_qos(h, action)
+        elif action == "eco":
+            err = winapi.set_cpu_sets(h, self.e_set_ids)
+        else:
+            err = winapi.set_cpu_sets(h, []) or winapi.set_qos(h, "high" if action == "high" else "default")
+        if err:
+            self.errors[err] = self.errors.get(err, 0) + 1
+            return False
+        if action == "default":
+            self.changed.pop(thread.tid, None)
+        else:
+            self.changed[thread.tid] = thread
+        return True
+
+    def forget(self, tid):
+        """The thread ended; nothing to reset."""
+        self.changed.pop(tid, None)
+
+    def reset_all(self) -> int:
+        n = 0
+        for tid, th in list(self.changed.items()):
+            if th.handle:
+                if self.mechanism == "cpusets":
+                    winapi.set_cpu_sets(th.handle, [])
+                if winapi.set_qos(th.handle, "default") == 0:
+                    n += 1
+        self.changed.clear()
+        return n

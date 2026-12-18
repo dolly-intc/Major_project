@@ -35,7 +35,7 @@ from analysis.seeding import set_seed, DEFAULT_SEED
 
 OUT = v2.ROOT / "results" / "lstm_comparison"
 LABEL_DEF = "hyst"
-TARGET = 0.60  # transition target shown in the figures (set by the student 2026-10-24; §9 still says 75%)
+TARGET = 0.60  # transition target (student 2026-10-24; adopted in PROJECT_CONTEXT.md §9 on 2026-12-18, revised from 75%)
 
 # Display name, model_b_v2 experiment name, colour (fixed per model across all figures).
 MODELS = [

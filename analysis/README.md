@@ -29,4 +29,4 @@ the service acts only when it is far from neutral, which suppresses pointless mi
 Plus a gradient-boosted-tree baseline on raw counters, to show what the learned representation
 actually adds, and a feature ablation to identify which counters matter.
 
-Targets: ≥75% phase transition accuracy, ≥80% core-preference accuracy.
+Targets: ≥60% phase transition accuracy (revised 2026-12-18 from 75%; see PROJECT_CONTEXT.md §9), ≥80% core-preference accuracy.

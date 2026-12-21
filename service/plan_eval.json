@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "tau": 1.4833655842008078,
+  "log_tau": 0.3943135494315298,
+  "rule": {
+    "margin": 0.05,
+    "min_decisive_share": 0.25,
+    "min_vote": 0.7,
+    "min_decisive_windows": 4
+  },
+  "sources": [
+    "7zip_t01_e_r00",
+    "7zip_t01_e_r01",
+    "7zip_t01_e_r02",
+    "7zip_t01_e_r03",
+    "7zip_t01_e_r04",
+    "7zip_t01_p_r00",
+    "7zip_t01_p_r01",
+    "7zip_t01_p_r02",
+    "7zip_t01_p_r03",
+    "compute_t01_e_r00",
+    "compute_t01_e_r01",
+    "compute_t01_e_r02",
+    "compute_t01_e_r03",
+    "compute_t01_e_r04",
+    "compute_t01_p_r00",
+    "compute_t01_p_r01",
+    "compute_t01_p_r02",
+    "compute_t01_p_r03",
+    "compute_t01_p_r04",
+    "memory_t01_e_r00",
+    "memory_t01_e_r01",
+    "memory_t01_e_r02",
+    "memory_t01_e_r03",
+    "memory_t01_e_r04",
+    "memory_t01_p_r00",
+    "memory_t01_p_r01",
+    "memory_t01_p_r02",
+    "memory_t01_p_r03",
+    "memory_t01_p_r04",
+    "mixed_t01_e_r00",
+    "mixed_t01_e_r01",
+    "mixed_t01_e_r02",
+    "mixed_t01_e_r03",
+    "mixed_t01_e_r04",
+    "mixed_t01_p_r00",
+    "mixed_t01_p_r01",
+    "mixed_t01_p_r02",
+    "mixed_t01_p_r03",
+    "mixed_t01_p_r04",
+    "sqlite_t01_e_r00",
+    "sqlite_t01_e_r01",
+    "sqlite_t01_e_r02",
+    "sqlite_t01_e_r03",
+    "sqlite_t01_e_r04",
+    "sqlite_t01_p_r00",
+    "sqlite_t01_p_r01",
+    "sqlite_t01_p_r02",
+    "sqlite_t01_p_r03",
+    "sqlite_t01_p_r04",
+    "x264_t01_e_r00",
+    "x264_t01_e_r01",
+    "x264_t01_e_r02",
+    "x264_t01_e_r03",
+    "x264_t01_e_r04",
+    "x264_t01_p_r00",
+    "x264_t01_p_r01",
+    "x264_t01_p_r02",
+    "x264_t01_p_r03",
+    "x264_t01_p_r04",
+    "x264_t04_e_r00",
+    "x264_t04_e_r02",
+    "x264_t04_e_r03",
+    "x264_t04_e_r04",
+    "x264_t04_p_r00",
+    "x264_t04_p_r01",
+    "x264_t04_p_r02",
+    "x264_t04_p_r03",
+    "x264_t04_p_r04",
+    "x264_t08_e_r00",
+    "x264_t08_e_r01",
+    "x264_t08_e_r02",
+    "x264_t08_e_r03",
+    "x264_t08_e_r04",
+    "x264_t08_p_r00",
+    "x264_t08_p_r01",
+    "x264_t08_p_r02",
+    "x264_t08_p_r03",
+    "x264_t08_p_r04",
+    "zstd_t01_e_r00",
+    "zstd_t01_e_r01",
+    "zstd_t01_e_r02",
+    "zstd_t01_e_r03",
+    "zstd_t01_e_r04",
+    "zstd_t01_p_r00",
+    "zstd_t01_p_r01",
+    "zstd_t01_p_r02",
+    "zstd_t01_p_r03",
+    "zstd_t01_p_r04",
+    "zstd_t04_e_r00",
+    "zstd_t04_e_r01",
+    "zstd_t04_e_r02",
+    "zstd_t04_e_r03",
+    "zstd_t04_e_r04",
+    "zstd_t04_p_r00",
+    "zstd_t04_p_r01",
+    "zstd_t04_p_r02",
+    "zstd_t04_p_r03",
+    "zstd_t04_p_r04",
+    "zstd_t08_e_r00",
+    "zstd_t08_e_r01",
+    "zstd_t08_e_r02",
+    "zstd_t08_e_r04",
+    "zstd_t08_p_r00",
+    "zstd_t08_p_r01",
+    "zstd_t08_p_r02",
+    "zstd_t08_p_r03",
+    "zstd_t08_p_r04"
+  ],
+  "processes": {
+    "7zip": {
+      "7zip:1": {
+        "action": "eco",
+        "why": "decisive_E",
+        "windows": 327,
+        "usable": 312,
+        "decisive": 312,
+        "decisive_share": 1.0,
+        "votes_e": 312,
+        "votes_p": 0,
+        "mean_model_c_out": 0.1992,
+        "mean_log2_busy": 0.0,
+        "phase_share": {
+          "Bad Speculation": 0.596,
+          "Main Compute": 0.003,
+          "Memory-Bound": 0.401
+        },
+        "threads_seen": 9,
+        "roles": {}
+      }
+    },
+    "compute": {
+      "compute:1": {
+        "action": "eco",
+        "why": "decisive_E",
+        "windows": 570,
+        "usable": 429,
+        "decisive": 429,
+        "decisive_share": 1.0,
+        "votes_e": 429,
+        "votes_p": 0,
+        "mean_model_c_out": 0.2496,
+        "mean_log2_busy": 0.0,
+        "phase_share": {
+          "Main Compute": 1.0
+        },
+        "threads_seen": 10,
+        "roles": {}
+      }
+    },
+    "memory": {
+      "memory:1": {
+        "action": "high",
+        "why": "decisive_P",
+        "windows": 545,
+        "usable": 349,
+        "decisive": 348,
+        "decisive_share": 0.997,
+        "votes_e": 0,
+        "votes_p": 348,
+        "mean_model_c_out": 0.4838,
+        "mean_log2_busy": 0.0,
+        "phase_share": {
+          "Bad Speculation": 0.011,
+          "Main Compute": 0.003,
+          "Memory-Bound": 0.986
+        },
+        "threads_seen": 9,
+        "roles": {}
+      }
+    },
+    "mixed": {
+      "mixed:1": {
+        "action": "eco",
+        "why": "decisive_E",
+        "windows": 605,
+        "usable": 374,
+        "decisive": 369,
+        "decisive_share": 0.987,
+        "votes_e": 369,
+        "votes_p": 0,
+        "mean_model_c_out": 0.2605,
+        "mean_log2_busy": 0.0,
+        "phase_share": {
+          "Bad Speculation": 0.524,
+          "Main Compute": 0.457,
+          "Memory-Bound": 0.019
+        },
+        "threads_seen": 10,
+        "roles": {}
+      }
+    },
+    "sqlite": {
+      "sqlite:1": {
+        "action": "none",
+        "why": "mostly_neutral",
+        "windows": 575,
+        "usable": 487,
+        "decisive": 13,
+        "decisive_share": 0.027,
+        "votes_e": 0,
+        "votes_p": 13,
+        "mean_model_c_out": 0.4262,
+        "mean_log2_busy": 0.0,
+        "phase_share": {
+          "Main Compute": 1.0
+        },
+        "threads_seen": 10,
+        "roles": {}
+      }
+    },
+    "x264": {
+      "x264:1": {
+        "action": "none",
+        "why": "mostly_neutral",
+        "windows": 875,
+        "usable": 537,
+        "decisive": 38,
+        "decisive_share": 0.071,
+        "votes_e": 38,
+        "votes_p": 0,
+        "mean_model_c_out": 0.3535,
+        "mean_log2_busy": 0.0,
+        "phase_share": {
+          "Main Compute": 1.0
+        },
+        "threads_seen": 15,
+        "roles": {}
+      },
+      "x264:4": {
+        "action": "none",
+        "why": "mostly_neutral",
+        "windows": 2947,
+        "usable": 979,
+        "decisive": 39,
+        "decisive_share": 0.04,
+        "votes_e": 0,
+        "votes_p": 39,
+        "mean_model_c_out": 0.4154,
+        "mean_log2_busy": 1.994,
+        "phase_share": {
+          "Bad Speculation": 0.03,
+          "Frontend-Bound": 0.061,
+          "Main Compute": 0.909
+        },
+        "threads_seen": 51,
+        "roles": {}
+      },
+      "x264:8": {
+        "action": "none",
+        "why": "mostly_neutral",
+        "windows": 5605,
+        "usable": 2484,
+        "decisive": 474,
+        "decisive_share": 0.191,
+        "votes_e": 14,
+        "votes_p": 460,
+        "mean_model_c_out": 0.4343,
+        "mean_log2_busy": 2.891,
+        "phase_share": {
+          "Bad Speculation": 0.125,
+          "Frontend-Bound": 0.035,
+          "Main Compute": 0.839,
+          "Memory-Bound": 0.001
+        },
+        "threads_seen": 97,
+        "roles": {}
+      }
+    },
+    "zstd": {
+      "zstd:1": {
+        "action": "eco",
+        "why": "decisive_E",
+        "windows": 487,
+        "usable": 345,
+        "decisive": 272,
+        "decisive_share": 0.788,
+        "votes_e": 272,
+        "votes_p": 0,
+        "mean_model_c_out": 0.3344,
+        "mean_log2_busy": 0.0,
+        "phase_share": {
+          "Bad Speculation": 0.835,
+          "Main Compute": 0.165
+        },
+        "threads_seen": 8,
+        "roles": {}
+      },
+      "zstd:4": {
+        "action": "high",
+        "why": "decisive_P",
+        "windows": 787,
+        "usable": 441,
+        "decisive": 323,
+        "decisive_share": 0.732,
+        "votes_e": 6,
+        "votes_p": 317,
+        "mean_model_c_out": 0.4681,
+        "mean_log2_busy": 1.354,
+        "phase_share": {
+          "Bad Speculation": 0.524,
+          "Main Compute": 0.472,
+          "Memory-Bound": 0.005
+        },
+        "threads_seen": 50,
+        "roles": {}
+      },
+      "zstd:8": {
+        "action": "high",
+        "why": "decisive_P",
+        "windows": 690,
+        "usable": 400,
+        "decisive": 326,
+        "decisive_share": 0.815,
+        "votes_e": 2,
+        "votes_p": 324,
+        "mean_model_c_out": 0.4711,
+        "mean_log2_busy": 2.12,
+        "phase_share": {
+          "Bad Speculation": 0.505,
+          "Main Compute": 0.422,
+          "Memory-Bound": 0.072
+        },
+        "threads_seen": 67,
+        "roles": {}
+      }
+    }
+  }
+}

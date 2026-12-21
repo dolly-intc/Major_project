@@ -60,6 +60,8 @@ python service/main.py plan --runs 7zip_t01_ compute_ memory_ mixed_ sqlite_t01_
 python service/main.py apply --plan service_logs/plan_eval.json --run zstd --cwd collect -- <full path>/zstd.exe -T8 -b3 -i6 workloads_data/silesia.tar
 python service/main.py apply --plan service_logs/plan_eval.json --job 1234:x264 --watch 7z.exe=7zip --out apply.jsonl
 python service/main.py apply --override eco --watch zstd.exe=zstd      # naive baseline
+python service/main.py apply --override high ...                       # unthrottled baseline (foreground-launched jobs)
+python service/main.py apply --plan ... --none-as high ...              # plan 'none' = keep at full speed (act_fg)
 python service/main.py apply ... --dry-run                             # decide and log, change nothing
 python service/main.py apply ... --mechanism cpusets                   # test machine only
 ```

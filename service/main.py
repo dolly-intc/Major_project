@@ -132,6 +132,7 @@ def cmd_apply(args, cmd) -> int:
         return 1
     act = NullActuator() if args.dry_run else QosActuator(args.mechanism)
     ap_ = Applier(plan, act, min_dwell=args.min_dwell, period=args.period, override=args.override,
+                  none_state=args.none_as,
                   log_path=args.out)
     for spec in args.job or []:
         pid, _, proc = spec.partition(":")
@@ -197,6 +198,9 @@ def main(argv=None) -> int:
     ap.add_argument("--cwd", help="apply: working directory for the launched command")
     ap.add_argument("--mechanism", choices=["ecoqos", "cpusets"], default="ecoqos",
                     help="apply: EcoQoS (default, settled) or CPU sets (soft core preference)")
+    ap.add_argument("--none-as", choices=["default", "high"], default="default",
+                    help="apply: what plan action 'none' means: leave to Windows (default) or keep at full speed "
+                         "(the foreground-launched context; also the starting state of every thread)")
     ap.add_argument("--override", choices=["eco", "high", "default"],
                     help="apply: ignore the plan and give every thread this state (naive baseline: eco)")
     ap.add_argument("--dry-run", action="store_true", help="apply: decide and log, change nothing")

@@ -1,0 +1,31 @@
+# Dev machine ONLY.
+#
+# Nothing here may be imported by code under collect/ or service/ -- those folders
+# run on the network-restricted test machine where pip does not work.
+# tests/test_stdlib_only.py enforces that boundary.
+#
+# Python 3.14 is supported across the board. Version floors below are set only where
+# a specific release was the one that added 3.14 wheels; upgrade pip before installing,
+# because older pip ignores the cp314 wheel tag and falls back to a source build.
+
+# Numerics and data handling
+numpy
+pandas
+scipy>=1.16.1
+
+# Modelling
+torch                  # Models are small; the CPU build is sufficient.
+scikit-learn>=1.9.0    # Clustering, gradient-boosted baseline, metrics.
+
+# Visualisation and dimensionality reduction
+matplotlib
+umap-learn
+numba>=0.63.1          # umap-learn dependency; 0.63.0 was the first with 3.14 support.
+
+# Testing
+pytest
+
+# Deferred: dashboard framework (Stage 5).
+# The dashboard runs on the TEST machine, where pip does not work, so Streamlit/Dash
+# would depend on the untested offline wheel transfer. See PROJECT_CONTEXT.md open item 2
+# and the note in dashboard/README.md before adding one here.

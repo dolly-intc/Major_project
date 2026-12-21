@@ -46,7 +46,7 @@ UPDATE_QUERIES = [
 ]
 
 
-def _worker(db_path: str, stop_at: float, counters: dict, tid: int) -> None:
+def _worker(db_path: str, stop_at: float, counters: dict, tid: int, max_queries: int = None) -> None:
     """One worker thread. Opens its own connection, loops queries until stop_at.
 
     Args:
@@ -64,9 +64,9 @@ def _worker(db_path: str, stop_at: float, counters: dict, tid: int) -> None:
 
     queries = 0
     try:
-        while time.perf_counter() < stop_at:
+        while time.perf_counter() < stop_at and (max_queries is None or queries < max_queries):
             # Batch a few queries between clock checks to keep the loop tight
-            for _ in range(50):
+            for _ in range(50 if max_queries is None else min(50, max_queries - queries)):
                 # 80% reads, 20% writes — realistic OLTP-ish mix
                 if rng.random() < 0.8:
                     q = rng.choice(SELECT_QUERIES)
@@ -99,7 +99,8 @@ def _worker(db_path: str, stop_at: float, counters: dict, tid: int) -> None:
         counters[tid] = queries
 
 
-def run(db_path: str, threads: int, duration_sec: float, quiet: bool = False) -> dict:
+def run(db_path: str, threads: int, duration_sec: float, quiet: bool = False,
+        max_queries: int = None) -> dict:
     """Run the multi-threaded SQLite workload.
 
     Args:
@@ -107,6 +108,9 @@ def run(db_path: str, threads: int, duration_sec: float, quiet: bool = False) ->
         threads: Number of worker threads.
         duration_sec: How long to run.
         quiet: If True, suppress stdout.
+        max_queries: Fixed-work mode (Stage 4 evaluation, added 2026-12-18): each worker stops
+            after this many queries; duration_sec then acts only as a safety cap. None = the
+            Stage 1 duration-based behaviour, unchanged.
 
     Returns:
         Dict with total queries, per-thread queries, actual duration.
@@ -126,7 +130,7 @@ def run(db_path: str, threads: int, duration_sec: float, quiet: bool = False) ->
 
     start = time.perf_counter()
     for i in range(threads):
-        t = threading.Thread(target=_worker, args=(db_path, stop_at, counters, i),
+        t = threading.Thread(target=_worker, args=(db_path, stop_at, counters, i, max_queries),
                              name=f"sqlite-worker-{i}", daemon=False)
         t.start()
         workers.append(t)
@@ -161,6 +165,9 @@ def main():
                         help="Number of worker threads (default: 1)")
     parser.add_argument("--duration", "-d", type=float, default=10.0,
                         help="Duration in seconds (default: 10)")
+    parser.add_argument("--queries", type=int, default=None,
+                        help="Fixed-work mode: each worker stops after this many queries "
+                             "(--duration becomes a safety cap)")
     parser.add_argument("--quiet", "-q", action="store_true",
                         help="Suppress output (for subprocess invocation)")
     args = parser.parse_args()
@@ -173,7 +180,7 @@ def main():
         db_path = str(Path(__file__).parent / db_path)
 
     run(db_path=db_path, threads=args.threads,
-        duration_sec=args.duration, quiet=args.quiet)
+        duration_sec=args.duration, quiet=args.quiet, max_queries=args.queries)
 
 
 if __name__ == "__main__":

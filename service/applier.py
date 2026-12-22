@@ -71,21 +71,30 @@ class Job:
 class Applier:
     def __init__(self, plan: dict = None, actuator=None, *, min_dwell: float = 4.0, period: float = 0.5,
                  override: str = None, log_path=None, roles: bool = True, min_ref_rate: float = MIN_REF_RATE,
-                 none_state: str = "default"):
+                 none_state: str = "default", idle_state: str = "default"):
         """none_state: what a plan action of "none" means.
           "default"  leave the thread to Windows (the design). If Windows treats the job as background
                      work (e.g. no foreground window, Remote Desktop disconnected), Windows itself throttles it.
           "high"     keep it at full speed: the foreground-launched context, where Windows does not
                      throttle. Threads then also START at full speed (before the 2 s warm-up window is
                      complete), without counting as a move for the minimum-dwell rule.
-        Added 2026-12-20 after stage4_eval_v1 showed that the Windows default depends on that context."""
+        Added 2026-12-20 after stage4_eval_v1 showed that the Windows default depends on that context.
+
+        idle_state: what to do with a job none of whose threads was busy during the whole last window
+        (reason "idle": too idle for the models to profile, e.g. a job that mostly waits on I/O).
+          "default"  nothing (as before).
+          "eco"      the idle rule: move its threads to E-cores (a P-core cannot make waiting faster).
+                     When the job becomes busy again, the plan decides as usual (after the minimum dwell).
+        Added 2026-12-22 for the Stage 5 dashboard; not used in any Stage 4 campaign."""
         if plan is None and override is None:
             raise ValueError("need a plan or an override action")
         if override not in (None, "eco", "high", "default"):
             raise ValueError(override)
         if none_state not in ("default", "high"):
             raise ValueError(none_state)
-        self.plan, self.override, self.none_state = plan, override, none_state
+        if idle_state not in ("default", "eco"):
+            raise ValueError(idle_state)
+        self.plan, self.override, self.none_state, self.idle_state = plan, override, none_state, idle_state
         from actuate import NullActuator
         self.act = actuator or NullActuator()
         self.min_dwell, self.period, self.min_ref_rate = min_dwell, period, min_ref_rate
@@ -165,6 +174,7 @@ class Applier:
         if self.log:
             for r in records:
                 self.log.write(json.dumps(r, separators=(",", ":")) + "\n")
+            self.log.flush()           # the live dashboard reads this file while the service runs
         return records
 
     def _decide(self, j: Job, items: list, now: float, dt):
@@ -190,7 +200,13 @@ class Applier:
         changes, counts = [], {s: 0 for s in STATES}
         for th, _ in items:
             st = self.state.setdefault(th.key, ["default", None])
-            if reason != "act" and self.none_state != "default" and st[1] is None and st[0] != self.none_state:
+            if reason == "idle" and self.idle_state != "default":
+                wanted = self.idle_state
+                if wanted != st[0] and (st[1] is None or now - st[1] >= self.min_dwell):
+                    if self.act.apply(th, wanted):
+                        changes.append([th.tid, th.role, st[0], wanted, "idle_rule"])
+                        st[0], st[1] = wanted, now
+            elif reason != "act" and self.none_state != "default" and st[1] is None and st[0] != self.none_state:
                 if self.act.apply(th, self.none_state):          # initial state, not a move (dwell untouched)
                     changes.append([th.tid, th.role, st[0], self.none_state, "initial"])
                     st[0] = self.none_state

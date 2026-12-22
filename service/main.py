@@ -85,6 +85,13 @@ def _load_roles(run_dir: Path) -> dict:
 def cmd_plan(args) -> int:
     """Profile-then-place: replay profiled runs through the pipeline and write a placement plan."""
     models = Models(args.models_dir)
+    if args.tau:
+        # Plan v2 (2026-12-21): Model C's predictions are unchanged; only the break-even they are
+        # compared with is replaced (the package-level break-even measured in Stage 4, ~1.30,
+        # instead of the 1.48 measured on single jobs in Stage 1).
+        import math
+        print(f"Break-even tau overridden: {models.c.tau:.3f} -> {args.tau:.3f}")
+        models.c.tau, models.c.log_tau = args.tau, math.log(args.tau)
     runs = select_runs(args.data_root)
     if args.runs:
         runs = [r for r in runs if any(r.name.startswith(p) for p in args.runs)]
@@ -132,7 +139,7 @@ def cmd_apply(args, cmd) -> int:
         return 1
     act = NullActuator() if args.dry_run else QosActuator(args.mechanism)
     ap_ = Applier(plan, act, min_dwell=args.min_dwell, period=args.period, override=args.override,
-                  none_state=args.none_as,
+                  none_state=args.none_as, idle_state=args.idle_as,
                   log_path=args.out)
     for spec in args.job or []:
         pid, _, proc = spec.partition(":")
@@ -188,6 +195,8 @@ def main(argv=None) -> int:
                     help="replay: count busy threads per recorded run (as in training) or per pid")
     ap.add_argument("--min-decisive-share", type=float, default=DEFAULT_MIN_DECISIVE_SHARE,
                     help="plan: share of usable windows that must be decisive (default %(default)s)")
+    ap.add_argument("--tau", type=float,
+                    help="plan: replace Model C's energy break-even (default: the value in model.json, 1.483)")
     ap.add_argument("--min-vote", type=float, default=DEFAULT_MIN_VOTE,
                     help="plan: share of decisive windows that must agree (default %(default)s)")
     ap.add_argument("--plan", help="apply: placement plan from 'plan'")
@@ -196,11 +205,14 @@ def main(argv=None) -> int:
                     help="apply: track every process with this image name, IMAGE=PLAN_PROCESS (repeatable)")
     ap.add_argument("--run", help="apply: launch the command after -- and track it as this plan process")
     ap.add_argument("--cwd", help="apply: working directory for the launched command")
-    ap.add_argument("--mechanism", choices=["ecoqos", "cpusets"], default="ecoqos",
+    ap.add_argument("--mechanism", choices=["ecoqos", "cpusets", "cpusets_fast"], default="ecoqos",
                     help="apply: EcoQoS (default, settled) or CPU sets (soft core preference)")
     ap.add_argument("--none-as", choices=["default", "high"], default="default",
                     help="apply: what plan action 'none' means: leave to Windows (default) or keep at full speed "
                          "(the foreground-launched context; also the starting state of every thread)")
+    ap.add_argument("--idle-as", choices=["default", "eco"], default="default",
+                    help="apply: the idle rule: a job with no busy thread for a whole window (too idle to "
+                         "profile, e.g. waiting on I/O) goes to E-cores (eco) or is left alone (default)")
     ap.add_argument("--override", choices=["eco", "high", "default"],
                     help="apply: ignore the plan and give every thread this state (naive baseline: eco)")
     ap.add_argument("--dry-run", action="store_true", help="apply: decide and log, change nothing")

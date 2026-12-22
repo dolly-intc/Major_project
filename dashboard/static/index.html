@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hybrid CPU thread placement: live demo</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Learning where threads should run on a hybrid CPU <span>· Intel Core Ultra 9 290HX Plus, 8 P-cores + 16 E-cores</span></h1>
+  <nav>
+    <button data-tab="live" class="on">Live placement</button>
+    <button data-tab="replay">Model replay</button>
+    <button data-tab="results">Results</button>
+  </nav>
+</header>
+<main>
+
+<!-- LIVE -->
+<section id="tab-live" class="tab on">
+  <div class="card">
+    <h2>Run the background batch</h2>
+    <p class="sub">Six background jobs start together with no window, as real background work: five fixed-work jobs (7-Zip, zstd 1 and 8 threads, x264, SQLite) and an I/O-bound job that mostly waits (it wakes every 10 ms for 18 s, like a sync or logging service). One policy per run.</p>
+    <div class="controls" id="controls"></div>
+    <p class="sub" id="env" style="margin-top:10px"></p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>Where the work runs right now</h2>
+      <p class="sub">Each tile is one core; the coloured fill is how busy it is (averaged over about 2 s, so it is easy to follow).</p>
+      <div class="grouphead p"><div><b>P-cores</b> <span>· <span id="pn">8</span> big cores: fast, power-hungry</span></div><div class="gbusy"><b id="pbusy">0.0</b> of <span id="pn2">8</span> busy</div></div>
+      <div class="cores p" id="pcores"></div>
+      <div class="grouphead e"><div><b>E-cores</b> <span>· <span id="en">16</span> small cores: slower, efficient</span></div><div class="gbusy"><b id="ebusy">0.0</b> of <span id="en2">16</span> busy</div></div>
+      <div class="cores e" id="ecores"></div>
+      <div class="grouplbl" style="margin-top:14px">Share of the work on P-cores <span id="sharetxt"></span></div>
+      <div class="share"><div id="share-p" style="background:var(--p-core);width:0"></div><div id="share-e" style="background:var(--e-core);flex:1"></div></div>
+      <div class="legend"><span><i style="background:var(--p-core)"></i>work done on P-cores</span><span><i style="background:var(--e-core)"></i>work done on E-cores</span><span id="sharenow"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>The jobs and the service's decisions</h2>
+      <p class="sub" id="jobsub"></p>
+      <table id="jobs"><thead><tr>
+        <th>Job</th><th>Predicted P-core speedup (Model C)</th><th>Service decision</th><th>Now</th>
+      </tr></thead><tbody></tbody></table>
+      <div style="margin-top:14px">
+        <div class="grouplbl">Timeline of this run <span id="runlbl"></span></div>
+        <svg id="gantt" width="100%" height="150"></svg>
+        <div class="legend" id="ganttlegend"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Runs so far</h2>
+    <p class="sub">Each row is one live run on this machine (single runs, so small differences are noise; the Results tab has the measured campaigns of 5 runs each).</p>
+    <table id="history"><thead><tr>
+      <th>Time</th><th>Policy</th><th class="num">Batch time</th><th class="num">vs Windows default</th>
+      <th class="num">Package energy</th><th class="num">vs Windows default</th><th class="num">Work on P-cores</th><th class="num">Service CPU</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<!-- REPLAY -->
+<section id="tab-replay" class="tab">
+  <div class="card">
+    <h2>Model replay <span class="badge">recorded data</span></h2>
+    <p class="sub">A recorded run (hardware counters every 0.5 s, captured with Intel VTune) played through the three trained models exactly as the service runs them: Model A finds the behaviour phase, Model B predicts the next phase, Model C predicts how much faster each thread would run on a P-core, and the service decides.</p>
+    <div class="replay-top">
+      <select id="rsel"></select>
+      <button id="rplay">▶ Play</button>
+      <input type="range" id="rslider" min="0" max="100" value="0">
+      <span id="rtime" class="muted small"></span>
+    </div>
+    <p class="sub" id="rnote"></p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Threads and their behaviour phases</h2>
+      <p class="sub">One row per thread; colour = phase in each 2 s window. Mark below = the model's call: ● P-core, ○ E-core, · unsure (left to Windows). Click a row to follow that thread.</p>
+      <svg id="rtimeline" width="100%" height="300"></svg>
+      <div class="legend" id="phaselegend"></div>
+    </div>
+    <div class="card">
+      <h2 id="rthr">Selected thread</h2>
+      <svg id="rspeed" width="100%" height="230"></svg>
+      <div class="legend"><span><i style="background:var(--ink)"></i>predicted P-core speedup</span><span><i style="background:#c9c8c3"></i>break-even (1.30)</span><span><i style="background:#ecebe7"></i>unsure zone (left to Windows)</span></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:12px">
+        <div class="panel-kv" id="rkv"></div>
+        <div id="rfeat"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="tab-results" class="tab">
+  <div class="card">
+    <h2>Measured results <span class="badge">5 runs per policy</span></h2>
+    <p class="sub">Measured on this machine with Intel SoC Watch (package energy). Energy is relative to Windows' own placement of the same background batch.</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr" id="camps"></div>
+  </div>
+  <div class="card">
+    <h2>Targets</h2>
+    <table id="targets"><thead><tr><th>Target</th><th>Result</th><th>Met?</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="figs" id="figs"></div>
+</section>
+</main>
+<div class="tip" id="tip"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

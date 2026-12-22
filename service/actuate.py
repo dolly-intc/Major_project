@@ -12,6 +12,10 @@ Mechanisms (QosActuator(mechanism=...)):
              confirmed that it moves threads to E-cores and lowers package power by 13-30%.
              Side effect: EcoQoS also lowers the clock speed, so a demoted job slows more than
              the pure P-vs-E difference.
+  "cpusets_fast"  (added 2026-12-21, plan v2) eco -> the E-core CPU sets AND explicitly not
+             throttled (high QoS): the thread runs on E-cores at full clock speed. Windows otherwise
+             throttles threads of background work (stage4_eval_v1), and EcoQoS adds a clock cap,
+             which is what made eco jobs so slow. high -> no CPU sets + high QoS; default as below.
   "cpusets"  SetThreadSelectedCpuSets: eco -> the E-core CPU sets, high/default -> no
              selection (high also clears throttling). A soft preference that steers the thread
              without the EcoQoS clock cap; the evaluation compares the two.
@@ -44,13 +48,13 @@ class QosActuator:
     """Windows actuator for the runtime applier. apply() takes a winapi.Thread (open handle)."""
 
     def __init__(self, mechanism: str = "ecoqos", topology: dict = None):
-        if mechanism not in ("ecoqos", "cpusets"):
+        if mechanism not in ("ecoqos", "cpusets", "cpusets_fast"):
             raise ValueError(mechanism)
         self.mechanism = mechanism
         self.changed = {}           # tid -> Thread, threads whose state is not "default"
         self.errors = {}            # Windows error code -> count
         self.e_set_ids = []
-        if mechanism == "cpusets":
+        if mechanism in ("cpusets", "cpusets_fast"):
             if topology is None:
                 from topology import get_topology
                 topology = get_topology()
@@ -65,6 +69,8 @@ class QosActuator:
             err = winapi.set_qos(h, action)
         elif action == "eco":
             err = winapi.set_cpu_sets(h, self.e_set_ids)
+            if not err and self.mechanism == "cpusets_fast":
+                err = winapi.set_qos(h, "high")
         else:
             err = winapi.set_cpu_sets(h, []) or winapi.set_qos(h, "high" if action == "high" else "default")
         if err:
@@ -84,7 +90,7 @@ class QosActuator:
         n = 0
         for tid, th in list(self.changed.items()):
             if th.handle:
-                if self.mechanism == "cpusets":
+                if self.mechanism in ("cpusets", "cpusets_fast"):
                     winapi.set_cpu_sets(th.handle, [])
                 if winapi.set_qos(th.handle, "default") == 0:
                     n += 1

@@ -41,3 +41,5 @@ PROJECT_CONTEXT.md
 RESUME_HERE.md
 service_logs/
 slice_*.csv
+dashboard/runs/
+.claude/

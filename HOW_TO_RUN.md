@@ -315,6 +315,23 @@ Expected output of `python service/main.py replay` (all 175 runs, default settin
 
 ---
 
+### Stage 5: live demo dashboard
+`python dashboard/server.py --scale 0.15 --fake-topology --no-energy`, then open
+http://localhost:8765. On a non-hybrid laptop the core layout is simulated and the service only
+decides (the page says so). There are three tabs:
+- **Live placement:** runs the background batch (the five Stage 4 jobs plus an I/O-bound job that
+  mostly waits) under Windows default or the placement service (full speed with
+  `--with-full-speed`), with live core load, the service's decisions and a run history. The service
+  runs plan v2 (`service/plan_v2.json`, break-even 1.30) with `--idle-as eco`: a job too idle to
+  profile goes to E-cores.
+- **Model replay:** recorded runs played through Models A, B and C.
+- **Results:** the measured Stage 4 campaigns.
+
+On the test machine, start it as Administrator without the extra flags to get real placement and
+SoC Watch energy. Details and the demo script: `dashboard/README.md`.
+
+---
+
 ## 6. Where things are
 
 | Folder / file | Contents |
@@ -335,6 +352,7 @@ Expected output of `python service/main.py replay` (all 175 runs, default settin
 | `analysis/calibrate_model_c.py` | Concurrency-correction test (rejected; record only) |
 | `analysis/model_c_figures.py` | Model C figures |
 | `analysis/stage4_eval.py` | Stage 4 evaluation figures and tables from the test-machine campaigns |
+| `dashboard/` | Stage 5 live demo: `server.py` (web dashboard), `build_replay.py` (replay and results data) |
 | `analysis/dataset_catalogue.py`, `phase_catalogue.py`, `visualize_phases.py` | Tables and figures |
 | `analysis/seeding.py` | Fixed random seeds for reproducibility |
 | `analysis/export_model_a.py` | Writes Model A as plain JSON (`models/phase_discovery/model.json`) for the placement service |

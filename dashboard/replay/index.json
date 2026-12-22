@@ -1,0 +1,30 @@
+[
+ {
+  "run": "x264_t08_e_r00",
+  "title": "x264 video encoder, 8 threads",
+  "note": "Eight worker threads switching between Main Compute and Bad Speculation phases; every phase gains enough from a P-core.",
+  "threads": 8,
+  "windows": 463
+ },
+ {
+  "run": "zstd_t04_p_r00",
+  "title": "zstd compression, 4 threads",
+  "note": "One long-lived worker alternating Bad Speculation and Main Compute; the model's speedup estimate moves with the phase.",
+  "threads": 1,
+  "windows": 60
+ },
+ {
+  "run": "7zip_t01_e_r00",
+  "title": "7-Zip, 1 thread",
+  "note": "Alternates Bad Speculation and Memory-Bound; gains only ~1.2x from a P-core, below the break-even, so the model sends it to E-cores.",
+  "threads": 1,
+  "windows": 42
+ },
+ {
+  "run": "memory_t01_e_r00",
+  "title": "Memory benchmark, 1 thread",
+  "note": "Memory-Bound all the way; strongly prefers a P-core (~1.6x).",
+  "threads": 1,
+  "windows": 61
+ }
+]

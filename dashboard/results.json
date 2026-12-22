@@ -1,0 +1,184 @@
+{
+ "campaigns": [
+  {
+   "label": "AC power",
+   "folder": "stage4_eval_v2",
+   "arms": [
+    {
+     "arm": "act",
+     "runs": 5,
+     "energy_j": 2403,
+     "batch_s": 37.2,
+     "p_share": 0.52,
+     "energy_vs_default": 0.002,
+     "time_vs_default": 0.039
+    },
+    {
+     "arm": "act_fg",
+     "runs": 5,
+     "energy_j": 2308,
+     "batch_s": 32.5,
+     "p_share": 0.6,
+     "energy_vs_default": -0.038,
+     "time_vs_default": -0.092
+    },
+    {
+     "arm": "default",
+     "runs": 5,
+     "energy_j": 2399,
+     "batch_s": 35.8,
+     "p_share": 0.33,
+     "energy_vs_default": 0.0,
+     "time_vs_default": 0.0
+    },
+    {
+     "arm": "naive",
+     "runs": 5,
+     "energy_j": 2374,
+     "batch_s": 36.2,
+     "p_share": 0.31,
+     "energy_vs_default": -0.01,
+     "time_vs_default": 0.011
+    },
+    {
+     "arm": "unthrottled",
+     "runs": 5,
+     "energy_j": 2427,
+     "batch_s": 27.8,
+     "p_share": 0.61,
+     "energy_vs_default": 0.012,
+     "time_vs_default": -0.225
+    }
+   ]
+  },
+  {
+   "label": "Windows battery policy",
+   "folder": "stage4_eval_v3b_battery",
+   "arms": [
+    {
+     "arm": "act",
+     "runs": 5,
+     "energy_j": 2964,
+     "batch_s": 62.2,
+     "p_share": 0.38,
+     "energy_vs_default": -0.057,
+     "time_vs_default": 0.835
+    },
+    {
+     "arm": "act_fg",
+     "runs": 5,
+     "energy_j": 2888,
+     "batch_s": 65.3,
+     "p_share": 0.42,
+     "energy_vs_default": -0.081,
+     "time_vs_default": 0.926
+    },
+    {
+     "arm": "default",
+     "runs": 5,
+     "energy_j": 3143,
+     "batch_s": 33.9,
+     "p_share": 0.5,
+     "energy_vs_default": 0.0,
+     "time_vs_default": 0.0
+    },
+    {
+     "arm": "naive",
+     "runs": 5,
+     "energy_j": 1060,
+     "batch_s": 99.5,
+     "p_share": 0.03,
+     "energy_vs_default": -0.663,
+     "time_vs_default": 1.934
+    },
+    {
+     "arm": "unthrottled",
+     "runs": 5,
+     "energy_j": 3036,
+     "batch_s": 33.7,
+     "p_share": 0.5,
+     "energy_vs_default": -0.034,
+     "time_vs_default": -0.008
+    }
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "target": "Core-type preference accuracy \u2265 80%",
+   "result": "89.5 \u00b1 13.0% (Model C, held-out runs)",
+   "met": "yes"
+  },
+  {
+   "target": "Phase transition prediction \u2265 60% (revised from 75%)",
+   "result": "68.5 \u00b1 5.4% (Model B)",
+   "met": "yes"
+  },
+  {
+   "target": "Service overhead < 2% of one core",
+   "result": "0.56\u20131.49% over 60 runs",
+   "met": "yes"
+  },
+  {
+   "target": "Foreground responsiveness (probe p99)",
+   "result": "0.72\u20131.61 ms in every arm; no regression",
+   "met": "no regression (no reduction to show)"
+  },
+  {
+   "target": "Energy \u221210\u201315% (background batch)",
+   "result": "AC: act_fg -3.8%, act +0.2%; battery policy: act_fg -8.1%, naive -66.3%",
+   "met": "no (only by throttling every job under the battery policy, at ~3\u00d7 the time)"
+  },
+  {
+   "target": "Batch time \u2264 5% slower",
+   "result": "AC: act_fg -9.2%; battery policy: act_fg +92.6%",
+   "met": "AC yes, battery policy no"
+  }
+ ],
+ "model_c_note": "Model C: 10 networks refit on all runs; accuracy from the repeated held-out-run protocol.",
+ "model_c_seeds": {
+  "run_split": [
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "lowo": [
+   35,
+   36,
+   37
+  ]
+ },
+ "figures": [
+  {
+   "file": "figures/energy_vs_time.png",
+   "caption": "Energy vs time for each placement policy (measured, 5 runs each)"
+  },
+  {
+   "file": "figures/p_core_share.png",
+   "caption": "Where the work ran: share of busy CPU time on P-cores"
+  },
+  {
+   "file": "figures/job_times.png",
+   "caption": "Time of each job in the batch under each policy"
+  },
+  {
+   "file": "figures/model_comparison.png",
+   "caption": "Model C accuracy vs baselines (held-out runs)"
+  },
+  {
+   "file": "figures/speedup_by_cell.png",
+   "caption": "Measured P-core speedup per workload and phase"
+  },
+  {
+   "file": "figures/phase_fingerprints.png",
+   "caption": "The four behaviour phases found by Model A"
+  }
+ ]
+}

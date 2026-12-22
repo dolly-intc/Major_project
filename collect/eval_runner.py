@@ -81,6 +81,7 @@ SQLITE_QUERIES = 2000
 SEVENZIP_ROUNDS = 1                   # `7z b <rounds>`: one fixed amount of work per round (= plain `7z b`,
                                       # ~20 s at 1 thread on the test machine, week-1 probe; ~30 s on the dev laptop)
 X264_FRAMES = 720                     # sample.y4m has 720 frames
+IO_SECONDS = 18                       # io:1 (Stage 5 dashboard only, never in a measured campaign)
 
 
 def make_jobs(scale: float = 1.0) -> dict:
@@ -101,6 +102,14 @@ def make_jobs(scale: float = 1.0) -> dict:
         "sqlite:1": {"process": "sqlite", "argv": [sys.executable, "workloads_sqlite.py", "--threads", "1",
                                                    "--queries", str(n(SQLITE_QUERIES)), "--duration", "3600",
                                                    "--db", "workloads_data/test.sqlite", "--quiet"]},
+        # Mostly waiting: the Stage 1 "io" micro-benchmark (a short compute burst, then a 10 ms wait, repeated).
+        # FIXED DURATION, not fixed work, as in Stage 1: windowless background processes get coarser,
+        # coalesced timers from Windows (dev laptop: 44 ms per wait instead of 11 ms), so a fixed-work
+        # version would finish at very different times per policy for reasons that have nothing to do
+        # with the core. It ends after IO_SECONDS under every policy and never sets the batch time.
+        # Stage 5 dashboard only.
+        "io:1": {"process": "io", "argv": [sys.executable, "workloads.py", "io", "--duration", str(n(IO_SECONDS)),
+                                           "--quiet"]},
     }
 
 
